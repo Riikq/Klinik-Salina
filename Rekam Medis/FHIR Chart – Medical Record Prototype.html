@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FHIR Chart – Medical Record Prototype</title>
+<style>
+:root{--bg:#f4f7fa;--card:#fff;--tx:#14202b;--mu:#5b6b7a;--bd:#dde3e9;--ac:#0b6e99;--acs:#e3f2f8;--ok:#1a7f4b;--wn:#b25e09;--er:#c62f3a;--code:#0f2a3a;--ct:#cfe8f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e151c;--card:#16212b;--tx:#e6edf3;--mu:#92a3b3;--bd:#27384a;--ac:#4fb3d9;--acs:#14303f;--ok:#4cc38a;--wn:#e8a04a;--er:#ff6b75;--code:#0a1117;--ct:#bfe3f3}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e151c;--card:#16212b;--tx:#e6edf3;--mu:#92a3b3;--bd:#27384a;--ac:#4fb3d9;--acs:#14303f;--ok:#4cc38a;--wn:#e8a04a;--er:#ff6b75;--code:#0a1117;--ct:#bfe3f3}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--bd);display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:10px 20px}
+.brand{font-weight:700;font-size:17px}.brand small{color:var(--mu);font-weight:500;margin-left:6px}
+nav{display:flex;gap:4px;margin-left:auto}
+nav button,.tabs button{border:0;background:none;color:var(--mu);padding:7px 13px;border-radius:8px;font:inherit;cursor:pointer}
+nav button.on,.tabs button.on{background:var(--acs);color:var(--ac);font-weight:600}
+main{max-width:1000px;margin:0 auto;padding:20px}
+h2{font-size:19px;margin:0 0 12px}h3{font-size:13px;margin:0 0 8px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;min-width:0}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+:root[data-theme="dark"] .btn{color:#06222e}
+.lnk{border:0;background:none;color:var(--ac);cursor:pointer;font:inherit;font-size:13px;padding:2px 4px}
+.tbl{width:100%;border-collapse:collapse}.tbl td,.tbl th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--bd)}
+.tbl th{font-size:12px;color:var(--mu);text-transform:uppercase}.tbl tr.pr{cursor:pointer}.tbl tr.pr:hover{background:var(--acs)}
+.wrap{overflow-x:auto}
+.banner{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.av{width:48px;height:48px;border-radius:50%;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-weight:700;font-size:18px}
+.sub{color:var(--mu);font-size:13px}
+.tabs{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:14px;overflow-x:auto}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border:0}
+.chip{display:inline-block;font:11px ui-monospace,Menlo,monospace;background:var(--acs);color:var(--ac);border-radius:6px;padding:1px 7px;margin:4px 4px 0 0}
+.st{font-size:12px;border-radius:99px;padding:1px 9px;background:var(--acs);color:var(--ac);margin-right:6px}
+.st.active,.st.final,.st.completed,.st.finished,.st.low{background:rgba(26,127,75,.15);color:var(--ok)}
+.st.high,.st.resolved,.st.inactive{background:rgba(198,47,58,.13);color:var(--er)}
+.rt{white-space:nowrap}
+pre{background:var(--code);color:var(--ct);padding:12px;border-radius:8px;overflow:auto;font:12px/1.5 ui-monospace,Menlo,monospace;max-height:380px;margin:8px 0}
+.form{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.stat{font-size:22px;font-weight:700}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--code);color:var(--ct);padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90%}
+#toast.on{opacity:1}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:10px 20px 24px}
+</style></head><body>
+<header><div class="brand">🏥 FHIR Chart<small>R4 · 4.0.1</small></div>
+<nav><button data-v="list" onclick="go('list')">Patients</button><button data-v="chart" onclick="go('chart')">Chart</button><button data-v="api" onclick="go('api')">API Explorer</button></nav></header>
+<main id="app"></main>
+<footer>Prototype with synthetic data held in memory. Not for clinical use.</footer>
+<div id="toast"></div>
+<script>
+const S={sn:"http://snomed.info/sct",lo:"http://loinc.org",rx:"http://www.nlm.nih.gov/research/umls/rxnorm"};
+const cc=(s,c,d)=>({coding:[{system:S[s],code:c,display:d}],text:d});
+const $=i=>document.getElementById(i);
+const db=[];let n=0;
+const add=(t,o)=>{const r={resourceType:t,id:"r"+(++n),...o};db.push(r);return r};
+const ref=p=>({reference:"Patient/"+p});
+const P=(id,fam,giv,g,b,mrn,city)=>add("Patient",{id,identifier:[{system:"urn:oid:2.16.840.1.113883.19.5",type:{coding:[{code:"MR"}]},value:mrn}],active:true,name:[{use:"official",family:fam,given:giv}],gender:g,birthDate:b,address:[{city}]});
+const cond=(p,c,d,st,on)=>add("Condition",{clinicalStatus:{coding:[{system:"http://terminology.hl7.org/CodeSystem/condition-clinical",code:st}]},code:cc("sn",c,d),subject:ref(p),onsetDateTime:on});
+const ob=(p,c,d,u,v,dt)=>add("Observation",{status:"final",category:[{coding:[{system:"http://terminology.hl7.org/CodeSystem/observation-category",code:c=="4548-4"?"laboratory":"vital-signs"}]}],code:cc("lo",c,d),subject:ref(p),effectiveDateTime:dt,valueQuantity:{value:v,unit:u,system:"http://unitsofmeasure.org",code:u}});
+const bp=(p,s,d,dt)=>add("Observation",{status:"final",category:[{coding:[{system:"http://terminology.hl7.org/CodeSystem/observation-category",code:"vital-signs"}]}],code:cc("lo","85354-9","Blood pressure panel"),subject:ref(p),effectiveDateTime:dt,component:[["8480-6","Systolic blood pressure",s],["8462-4","Diastolic blood pressure",d]].map(([c,x,v])=>({code:cc("lo",c,x),valueQuantity:{value:v,unit:"mm[Hg]",system:"http://unitsofmeasure.org",code:"mm[Hg]"}}))});
+const med=(p,c,d,t,st,dt)=>add("MedicationRequest",{status:st,intent:"order",medicationCodeableConcept:cc("rx",c,d),subject:ref(p),authoredOn:dt,dosageInstruction:[{text:t}]});
+const alg=(p,c,d,cr,rx,sv)=>add("AllergyIntolerance",{clinicalStatus:{coding:[{code:"active"}]},criticality:cr,code:cc("sn",c,d),patient:ref(p),reaction:[{manifestation:[cc("sn",rx[0],rx[1])],severity:sv}]});
+const enc=(p,c,d,dt,why)=>add("Encounter",{status:"finished",class:{system:"http://terminology.hl7.org/v3/ActCode",code:"AMB",display:"ambulatory"},type:[cc("sn",c,d)],subject:ref(p),period:{start:dt},reasonCode:[{text:why}]});
+P("p1","Santos",["Maria","L."],"female","1978-04-12","MRN-100234","Boston");
+P("p2","Okafor",["James"],"male","1965-09-30","MRN-100871","Chicago");
+P("p3","Tanaka",["Aiko"],"female","1992-01-22","MRN-101145","Seattle");
+cond("p1","44054006","Type 2 diabetes mellitus","active","2016-03-01");cond("p1","59621000","Essential hypertension","active","2019-07-15");
+cond("p2","55822004","Hyperlipidemia","active","2018-11-02");cond("p2","59621000","Essential hypertension","active","2020-02-10");
+cond("p3","195967001","Asthma","active","2005-05-01");cond("p3","10509002","Acute bronchitis","resolved","2024-01-12");
+ob("p1","4548-4","Hemoglobin A1c","%",8.1,"2025-11-04");ob("p1","4548-4","Hemoglobin A1c","%",7.4,"2026-05-06");
+ob("p1","29463-7","Body weight","kg",84.2,"2025-11-04");ob("p1","29463-7","Body weight","kg",81.6,"2026-05-06");
+bp("p1",142,88,"2025-11-04");bp("p1",134,84,"2026-05-06");ob("p1","8867-4","Heart rate","/min",76,"2026-05-06");
+bp("p2",148,94,"2026-03-18");ob("p2","8867-4","Heart rate","/min",82,"2026-03-18");ob("p2","29463-7","Body weight","kg",96.4,"2026-03-18");
+ob("p3","8867-4","Heart rate","/min",68,"2026-08-21");ob("p3","8310-5","Body temperature","Cel",36.8,"2026-08-21");bp("p3",112,72,"2026-08-21");
+med("p1","861007","Metformin hydrochloride 500 MG Oral Tablet","500 mg by mouth twice daily with meals","active","2025-11-04");
+med("p1","314076","Lisinopril 10 MG Oral Tablet","10 mg by mouth once daily","active","2025-11-04");
+med("p2","617310","Atorvastatin 20 MG Oral Tablet","20 mg by mouth once daily at bedtime","active","2026-03-18");
+med("p2","314076","Lisinopril 10 MG Oral Tablet","10 mg by mouth once daily","active","2026-03-18");
+med("p3","745752","Albuterol 0.09 MG/ACTUAT Inhalant Solution","2 puffs every 4–6 hours as needed","active","2026-08-21");
+alg("p1","91936005","Allergy to penicillin","high",["247472004","Hives"],"moderate");
+alg("p3","91935009","Allergy to peanut","high",["39579001","Anaphylaxis"],"severe");
+enc("p1","185349003","Encounter for check-up","2026-05-06","Diabetes follow-up");enc("p1","185349003","Encounter for check-up","2025-11-04","Routine review");
+enc("p2","185349003","Encounter for check-up","2026-03-18","Lipid and BP review");enc("p3","185345009","Encounter for symptom","2026-08-21","Asthma check");
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nm=p=>p.name[0].given.join(" ")+" "+p.name[0].family;
+const age=b=>Math.floor((Date.now()-new Date(b))/31557600000);
+const of=(t,id)=>db.filter(r=>r.resourceType===t&&((r.subject||r.patient||{}).reference==="Patient/"+id));
+const cd=r=>r.code||r.medicationCodeableConcept||{coding:[]};
+const sysN=u=>({[S.sn]:"SNOMED CT",[S.lo]:"LOINC",[S.rx]:"RxNorm"}[u]||"");
+const chip=r=>{const c=(cd(r).coding||[])[0];return c?`<span class="chip">${sysN(c.system)} ${esc(c.code)}</span>`:""};
+const val=r=>r.valueQuantity?r.valueQuantity.value+" "+r.valueQuantity.unit:r.component.map(c=>c.valueQuantity.value).join("/")+" mm[Hg]";
+const dt=r=>r.effectiveDateTime||r.authoredOn||(r.period||{}).start||r.onsetDateTime||"";
+const byDate=a=>[...a].sort((x,y)=>dt(y).localeCompare(dt(x)));
+let view="list",pid=null,tab="Overview",shown=new Set(),q="",lastReq="GET /Observation?patient=p1&code=4548-4",lastOut=null;
+const tj=id=>{shown.has(id)?shown.delete(id):shown.add(id);render()};
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2800)};
+const go=v=>{view=(v==="chart"&&!pid)?"list":v;render()};
+const row=(r,main,sub,st)=>`<div class="row"><div><b>${esc(main)}</b><div class="sub">${esc(sub)}</div>${chip(r)}<span class="chip">${r.resourceType}/${r.id}</span></div><div class="rt">${st?`<span class="st ${esc(st)}">${esc(st)}</span>`:""}<button class="lnk" onclick="tj('${r.id}')">{ } JSON</button></div></div>${shown.has(r.id)?`<pre>${esc(JSON.stringify(r,null,2))}</pre>`:""}`;
+
+function vList(){return `<h2>Patients</h2><div class="card"><div class="form"><input id="sq" placeholder="Search name or MRN" value="${esc(q)}" oninput="q=this.value;plist()" style="flex:1"></div><div class="wrap" id="pl"></div></div>`}
+function plist(){const s=q.toLowerCase();const ps=db.filter(r=>r.resourceType==="Patient"&&(nm(r)+r.identifier[0].value).toLowerCase().includes(s));
+$("pl").innerHTML=`<table class="tbl"><tr><th>Name</th><th>Sex</th><th>Age</th><th>MRN</th><th>Active problems</th></tr>${ps.map(p=>`<tr class="pr" onclick="pid='${p.id}';tab='Overview';go('chart')"><td><b>${esc(nm(p))}</b></td><td>${p.gender}</td><td>${age(p.birthDate)}</td><td>${esc(p.identifier[0].value)}</td><td>${of("Condition",p.id).filter(c=>c.clinicalStatus.coding[0].code==="active").length}</td></tr>`).join("")||"<tr><td colspan=5>No matches</td></tr>"}</table>`}
+
+const TABS=["Overview","Conditions","Observations","Medications","Allergies","Encounters"];
+const VT={hr:["8867-4","Heart rate","/min"],wt:["29463-7","Body weight","kg"],tp:["8310-5","Body temperature","Cel"],a1:["4548-4","Hemoglobin A1c","%"],bp:["85354-9","Blood pressure (e.g. 120/80)","mm[Hg]"]};
+function vChart(){const p=db.find(r=>r.id===pid),i=p.name[0].given[0][0]+p.name[0].family[0];
+const C=of("Condition",pid),O=byDate(of("Observation",pid)),M=of("MedicationRequest",pid),A=of("AllergyIntolerance",pid),E=byDate(of("Encounter",pid));
+let b="";
+if(tab==="Overview"){const seen={};const lv=O.filter(o=>!seen[cd(o).coding[0].code]&&(seen[cd(o).coding[0].code]=1));
+b=`<div class="grid"><div class="card"><h3>Active problems</h3>${C.filter(c=>c.clinicalStatus.coding[0].code==="active").map(c=>`<div>${esc(cd(c).text)}</div>`).join("")||"<span class=sub>None recorded</span>"}</div>
+<div class="card"><h3>Active medications</h3>${M.filter(m=>m.status==="active").map(m=>`<div>${esc(cd(m).text)}</div>`).join("")||"<span class=sub>None</span>"}</div>
+<div class="card"><h3>Allergies</h3>${A.map(a=>`<div>${esc(cd(a).text)} <span class="st ${a.criticality}">${a.criticality}</span></div>`).join("")||"<span class=sub>No known allergies</span>"}</div></div>
+<div class="card" style="margin-top:14px"><h3>Latest results</h3><div class="grid">${lv.map(o=>`<div><div class="sub">${esc(cd(o).text)} · ${dt(o)}</div><div class="stat">${esc(val(o))}</div></div>`).join("")}</div></div>`}
+if(tab==="Conditions")b=`<div class="card"><h3>${C.length} conditions</h3>${C.map(c=>row(c,cd(c).text,"Onset "+c.onsetDateTime,c.clinicalStatus.coding[0].code)).join("")}</div>`;
+if(tab==="Observations")b=`<div class="card"><h3>Record a new observation</h3><div class="form"><select id="ot">${Object.entries(VT).map(([k,v])=>`<option value="${k}">${v[1].split(" (")[0]}</option>`).join("")}</select><input id="ov" placeholder="Value (BP as 120/80)"><button class="btn" onclick="addObs()">Create Observation</button></div><h3>${O.length} observations</h3>${O.map(o=>row(o,cd(o).text+": "+val(o),dt(o),o.status)).join("")}</div>`;
+if(tab==="Medications")b=`<div class="card"><h3>${M.length} medication requests</h3>${M.map(m=>row(m,cd(m).text,m.dosageInstruction[0].text+" · "+m.authoredOn,m.status)).join("")||"<span class=sub>None</span>"}</div>`;
+if(tab==="Allergies")b=`<div class="card"><h3>${A.length} allergies and intolerances</h3>${A.map(a=>row(a,cd(a).text,"Reaction: "+a.reaction[0].manifestation[0].text+" ("+a.reaction[0].severity+")",a.criticality)).join("")||"<span class=sub>No known allergies</span>"}</div>`;
+if(tab==="Encounters")b=`<div class="card"><h3>${E.length} encounters</h3>${E.map(e=>row(e,e.type[0].text,e.period.start+" · "+e.class.display+" · "+e.reasonCode[0].text,e.status)).join("")}</div>`;
+return `<div class="card banner"><div class="av">${esc(i)}</div><div style="flex:1"><h2 style="margin:0">${esc(nm(p))}</h2><div class="sub">${p.gender} · ${age(p.birthDate)} y · DOB ${p.birthDate} · ${esc(p.identifier[0].value)} · ${esc(p.address[0].city)}</div></div><span class="chip">Patient/${p.id}</span><button class="lnk" onclick="tj('${p.id}')">{ } JSON</button></div>${shown.has(p.id)?`<pre>${esc(JSON.stringify(p,null,2))}</pre>`:""}
+<div class="tabs">${TABS.map(t=>`<button class="${t===tab?"on":""}" onclick="tab='${t}';render()">${t}</button>`).join("")}</div>${b}`}
+function addObs(){const t=$("ot").value,v=$("ov").value.trim(),now=new Date().toISOString().slice(0,10);let r;
+if(t==="bp"){const m=v.match(/^(\d{2,3})\s*\/\s*(\d{2,3})$/);if(!m)return toast("Enter blood pressure as 120/80");r=bp(pid,+m[1],+m[2],now)}
+else{if(!v||isNaN(+v))return toast("Enter a numeric value");r=ob(pid,...VT[t],+v,now)}
+toast("POST /Observation → 201 Created (Observation/"+r.id+")");render()}
+
+function api(req){const oo=(c,m)=>({resourceType:"OperationOutcome",issue:[{severity:"error",code:c,diagnostics:m}]});
+const m=req.trim().match(/^GET\s+\/?([^?\s]*)\??(.*)$/i);if(!m)return oo("not-supported","This explorer supports GET requests only, e.g. GET /Patient?name=santos");
+const [t,id]=m[1].split("/"),qs=new URLSearchParams(m[2]);
+if(t==="metadata")return{resourceType:"CapabilityStatement",status:"active",fhirVersion:"4.0.1",kind:"instance",format:["json"],rest:[{mode:"server",resource:[...new Set(db.map(r=>r.resourceType))].map(type=>({type,interaction:[{code:"read"},{code:"search-type"},{code:"create"}]}))}]};
+if(!db.some(r=>r.resourceType===t))return oo("not-found","Unknown resource type: "+t);
+if(id)return db.find(r=>r.resourceType===t&&r.id===id)||oo("not-found","Resource "+t+"/"+id+" not found");
+let rs=db.filter(r=>r.resourceType===t);
+for(const[k,v]of qs){rs=rs.filter(r=>{
+if(k==="_id")return r.id===v;if(k==="status")return r.status===v;if(k==="gender")return r.gender===v;
+if(k==="patient"||k==="subject")return t==="Patient"?r.id===v:((r.subject||r.patient||{}).reference||"").endsWith("/"+v);
+if(k==="code")return(cd(r).coding||[]).some(c=>c.code===v);
+if(k==="name")return t==="Patient"&&nm(r).toLowerCase().includes(v.toLowerCase());return true})}
+return{resourceType:"Bundle",type:"searchset",total:rs.length,entry:rs.map(r=>({fullUrl:"/"+t+"/"+r.id,resource:r,search:{mode:"match"}}))}}
+const PRE=["GET /metadata","GET /Patient?name=santos","GET /Patient/p1","GET /Observation?patient=p1&code=4548-4","GET /Condition?patient=p2","GET /MedicationRequest?status=active","GET /AllergyIntolerance?patient=p3"];
+function vApi(){return `<h2>FHIR REST API Explorer</h2><div class="card"><div class="form"><input id="rq" value="${esc(lastReq)}" style="flex:1;font-family:ui-monospace,Menlo,monospace" onkeydown="if(event.key==='Enter')send()"><button class="btn" onclick="send()">Send</button></div><div>${PRE.map((p,i)=>`<button class="lnk" onclick="lastReq=PRE[${i}];send()">${esc(p.slice(4))}</button>`).join(" · ")}</div><div class="sub" style="margin-top:8px">Search parameters: patient, subject, code, name, status, gender, _id. Reads, searches and the capability statement run against the in-memory store.</div>${lastOut?`<pre>${esc(JSON.stringify(lastOut,null,2))}</pre>`:""}</div>`}
+function send(){lastReq=$("rq")?$("rq").value:lastReq;lastOut=api(lastReq);render()}
+function render(){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
+$("app").innerHTML=view==="list"?vList():view==="chart"?vChart():vApi();if(view==="list")plist()}
+render();
+</script></body></html>
