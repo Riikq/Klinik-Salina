@@ -1,4 +1,4 @@
-### For Developers
+### Buat Developers
 
 If using OpenEMR directly from the code repository, then the following commands will build OpenEMR (Node.js version 24.* is required) :
 
