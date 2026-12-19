@@ -1,0 +1,6 @@
+{
+  "name": "MedChart Clinic",
+  "description": "Outpatient clinic management workbench with patient registration, queue flowboard, OpenEMR-based medical records, medical services fee sheets, and Gemini clinical reasoning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
