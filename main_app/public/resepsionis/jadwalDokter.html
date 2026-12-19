@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal Dokter - Salina Klinik &amp; Kesehatan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../tailwindConfig.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-sage-50 text-ink font-sans">
+
+  <!-- Layout (sidebar, topbar, footer) dipasang otomatis oleh js/layout.js dari layouts/reseptionis.html -->
+  <div data-layout="reseptionis" data-aktif="jadwalDokter" data-breadcrumb='[["Resepsionis"],["Jadwal dokter"]]' class="invisible">
+
+    <div data-komponen="headerHalaman" data-judul="Jadwal dokter" data-deskripsi="Lihat jam praktik dan kapasitas pelayanan pada tanggal terpilih."></div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <select id="pilihTanggal" class="pilih-kustom px-3.5 py-2.5 border border-line rounded-lg text-isi text-ink bg-white focus:outline-none focus:border-sage-700"></select>
+      <select id="filterPoli" class="pilih-kustom px-3.5 py-2.5 border border-line rounded-lg text-isi text-ink bg-white focus:outline-none focus:border-sage-700">
+        <option value="all">Semua poli</option>
+      </select>
+      <button type="button" id="btnHariIni" class="text-isi font-medium text-sage-700 hover:underline">Kembali ke hari ini</button>
+    </div>
+    <p id="infoTanggal" class="hidden -mt-3 px-3 py-2 rounded-lg bg-sage-100 text-kecil text-sage-700"></p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div data-komponen="kartuStat" data-kunci="dokter" data-judul="Dokter praktik" data-angka="-" data-rincian="&nbsp;"></div>
+      <div data-komponen="kartuStat" data-kunci="terisi" data-judul="Kuota terisi" data-angka="-" data-rincian="&nbsp;"></div>
+      <div data-komponen="kartuStat" data-kunci="tersedia" data-judul="Kuota tersedia" data-angka="-" data-rincian="&nbsp;"></div>
+    </div>
+
+    <div id="kartuDokter" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+
+    <section class="bg-white border border-line rounded-kartu p-6">
+      <h2 id="judulSesi" class="text-seksiBesar font-semibold text-ink"></h2>
+      <div class="overflow-x-auto mt-5">
+        <table class="w-full text-left">
+          <thead>
+            <tr class="text-kecil text-muted">
+              <th class="py-3 pr-4 font-normal">Jam kunjungan · WIB</th>
+              <th class="py-3 pr-4 font-normal">Kuota terisi / total</th>
+              <th class="py-3 pr-4 font-normal">Kuota tersedia</th>
+              <th class="py-3 font-normal">Keterangan</th>
+            </tr>
+          </thead>
+          <tbody id="tabelSesi"></tbody>
+        </table>
+      </div>
+      <p class="text-kecil text-muted mt-5">Kuota terisi menghitung pendaftaran yang masih aktif. Pendaftaran yang dibatalkan otomatis mengembalikan kuota slot.</p>
+    </section>
+
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/resepsionis/umum.js"></script>
+  <script src="../js/resepsionis/jadwalDokter.js"></script>
+</body>
+</html>

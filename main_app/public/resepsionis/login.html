@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk Petugas - Salina Klinik &amp; Kesehatan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../tailwindConfig.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-sage-50 text-ink font-sans min-h-screen flex items-center justify-center p-4">
+  <main class="w-full max-w-sm">
+    <div class="text-center mb-6">
+      <p class="text-3xl font-bold tracking-tight text-sage-700">salina</p>
+      <p class="text-[10px] tracking-[0.2em] text-muted uppercase mt-1">Klinik &amp; Kesehatan</p>
+    </div>
+    <form id="formMasuk" class="bg-white border border-line rounded-kartu p-6 space-y-4" novalidate>
+      <div>
+        <h1 class="text-seksi font-semibold text-ink">Masuk petugas</h1>
+        <p class="text-kecil text-muted mt-1">Ruang Resepsionis Klinik Salina.</p>
+      </div>
+      <div id="pesanError" role="alert" class="hidden p-3 rounded-lg bg-status-batal-bg text-status-batal-text text-kecil"></div>
+      <div>
+        <label for="nama" class="block text-kecil font-medium text-ink mb-1.5">Nama pengguna</label>
+        <input id="nama" type="text" autocomplete="username" required class="w-full px-3.5 py-2.5 border border-muted/40 rounded-lg text-isi focus:outline-none focus:border-sage-700">
+      </div>
+      <div>
+        <label for="sandi" class="block text-kecil font-medium text-ink mb-1.5">Kata sandi</label>
+        <input id="sandi" type="password" autocomplete="current-password" required class="w-full px-3.5 py-2.5 border border-muted/40 rounded-lg text-isi focus:outline-none focus:border-sage-700">
+      </div>
+      <button id="btnMasuk" type="submit" class="w-full py-2.5 bg-sage-700 hover:bg-sage-800 text-white rounded-lg text-isi font-semibold transition">Masuk</button>
+    </form>
+  </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script>
+    (function () {
+      const next = Sesi.nextAman(new URLSearchParams(location.search).get('next'), 'dashboard.html');
+      if (Sesi.token('pegawai')) { location.replace(next); return; }
+      const err = document.getElementById('pesanError'), btn = document.getElementById('btnMasuk');
+      document.getElementById('formMasuk').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        err.classList.add('hidden');
+        const nama = document.getElementById('nama').value.trim(), sandi = document.getElementById('sandi').value;
+        if (!nama || !sandi) { err.textContent = 'Isi nama pengguna dan kata sandi.'; err.classList.remove('hidden'); return; }
+        btn.disabled = true; btn.textContent = 'Memeriksa…';
+        try {
+          const r = await Api.post('/pegawai/login', { nama_pengguna: nama, password: sandi }, { diam: true });
+          Sesi.simpan('pegawai', r.token, r.pegawai);
+          location.replace(next);
+        } catch (ex) {
+          err.textContent = ex.message; err.classList.remove('hidden');
+          btn.disabled = false; btn.textContent = 'Masuk';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

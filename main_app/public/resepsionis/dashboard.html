@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Resepsionis - Salina Klinik &amp; Kesehatan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../tailwindConfig.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-sage-50 text-ink font-sans">
+
+  <!-- Layout (sidebar, topbar, footer) dipasang otomatis oleh js/layout.js dari layouts/reseptionis.html -->
+  <div data-layout="reseptionis" data-aktif="dashboard" data-breadcrumb='[["Resepsionis"],["Dashboard"]]' class="invisible">
+
+    <div data-komponen="headerHalaman" data-judul="Operasional hari ini" data-deskripsi="Pantau pelayanan dan kelola antrian di setiap poli."></div>
+
+    <!-- Ringkasan -->
+    <div class="space-y-4">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div data-komponen="kartuStat" data-kunci="total" data-judul="Total pendaftaran" data-angka="-" data-rincian="&nbsp;"></div>
+        <div data-komponen="kartuStat" data-kunci="menunggu" data-judul="Menunggu" data-angka="-" data-rincian="&nbsp;"></div>
+        <div data-komponen="kartuStat" data-kunci="diperiksa" data-judul="Sedang Diperiksa" data-angka="-" data-rincian="&nbsp;"></div>
+        <div data-komponen="kartuStat" data-kunci="selesai" data-judul="Selesai" data-angka="-" data-rincian="&nbsp;"></div>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="flex items-center gap-3"><span data-komponen="badgeStatus" data-status="dipanggil" data-gaya="lembut"></span><span class="text-kecil text-muted"><span id="jumlahDipanggil">0</span> pasien</span></div>
+        <div></div>
+        <div class="flex items-center gap-3"><span data-komponen="badgeStatus" data-status="batal" data-gaya="lembut"></span><span class="text-kecil text-muted"><span id="jumlahBatal">0</span> pasien</span></div>
+        <div></div>
+      </div>
+    </div>
+
+    <!-- Antrian hari ini -->
+    <section class="bg-white border border-line rounded-kartu p-6">
+      <div class="flex items-center justify-between">
+        <h2 class="text-seksiBesar font-semibold text-ink">Antrian hari ini</h2>
+        <a href="validasi.html" class="text-isi font-medium text-sage-700 hover:underline">Validasi &amp; check-in →</a>
+      </div>
+
+      <label for="cari" class="block text-isi font-medium text-ink mt-6 mb-2">Cari pasien</label>
+      <div class="flex flex-col md:flex-row gap-3">
+        <div class="relative flex-1">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"><span data-komponen="ikon" data-nama="cari" data-ukuran="w-4 h-4"></span></span>
+          <input id="cari" type="text" placeholder="Nama, NIK, atau no. RM" class="w-full pl-10 pr-3.5 py-2.5 border border-line rounded-lg text-isi text-ink placeholder:text-muted focus:outline-none focus:border-sage-700">
+        </div>
+        <select id="filterPoli" class="pilih-kustom px-3.5 py-2.5 border border-line rounded-lg text-isi text-ink bg-white focus:outline-none focus:border-sage-700">
+          <option value="all">Semua poli</option>
+        </select>
+        <select id="filterStatus" class="pilih-kustom px-3.5 py-2.5 border border-line rounded-lg text-isi text-ink bg-white focus:outline-none focus:border-sage-700">
+          <option value="all">Semua status</option>
+          <option value="menunggu">Menunggu</option>
+          <option value="dipanggil">Dipanggil</option>
+          <option value="diperiksa">Sedang Diperiksa</option>
+          <option value="selesai">Selesai</option>
+          <option value="batal">Dibatalkan</option>
+        </select>
+      </div>
+      <p class="text-kecil text-muted mt-3">NIK dan BPJS disamarkan pada daftar umum.</p>
+
+      <div class="overflow-x-auto mt-6">
+        <table class="w-full text-left">
+          <thead>
+            <tr class="text-kecil font-semibold text-ink border-b border-line/50">
+              <th class="py-3 pl-3 pr-4">Nomor</th>
+              <th class="py-3 pr-4">Kode pendaftaran</th>
+              <th class="py-3 pr-4">Pasien / no. RM</th>
+              <th class="py-3 pr-4">Poli / dokter</th>
+              <th class="py-3 pr-4">Jam · WIB</th>
+              <th class="py-3 pr-4">Status antrian</th>
+              <th class="py-3 pr-3">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tabelBody"></tbody>
+        </table>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 mt-6">
+        <p id="infoTabel" class="text-kecil text-muted"></p>
+        <select id="pilihHalaman" class="pilih-kustom px-3.5 py-2.5 border border-line rounded-lg text-isi text-ink bg-white focus:outline-none focus:border-sage-700">
+          <option value="1">Halaman 1</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Kelola antrian + pelayanan per poli -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+
+      <section class="bg-white border border-line rounded-kartu p-6">
+        <h2 class="text-seksiBesar font-semibold text-ink">Kelola antrian terpilih</h2>
+
+        <div class="flex items-start justify-between gap-4 mt-6">
+          <div>
+            <p id="panelNama" class="text-seksi font-semibold text-ink"></p>
+            <p id="panelNomorRm" class="text-kecil text-muted mt-1.5"></p>
+          </div>
+          <div id="panelBadge"></div>
+        </div>
+        <p id="panelRingkas" class="text-kecil text-muted mt-5"></p>
+
+        <div class="border-t border-line/50 mt-5 pt-5">
+          <div class="flex items-center justify-between">
+            <p class="text-kecil text-ink">Pendaftaran</p>
+            <span id="chipValidasi" class="px-2.5 py-1 text-kecil font-medium rounded-md bg-sage-100 text-sage-700"></span>
+          </div>
+          <p id="panelCheckin" class="text-kecil text-muted mt-4"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mt-5">
+          <button type="button" id="btnPanggil" class="py-2.5 rounded-lg text-isi font-semibold border transition">Panggil</button>
+          <button type="button" id="btnPanggilUlang" class="py-2.5 rounded-lg text-isi font-semibold border transition">Panggil ulang</button>
+        </div>
+        <p class="text-kecil text-muted mt-3">Panggil ulang tersedia setelah pasien dipanggil.</p>
+
+        <div class="grid grid-cols-2 gap-3 mt-4">
+          <button type="button" id="btnLewati" class="py-2.5 rounded-lg text-isi font-semibold border transition">Lewati</button>
+          <button type="button" id="btnUbahStatus" class="py-2.5 rounded-lg text-isi font-semibold border transition">Ubah status</button>
+        </div>
+        <p class="text-kecil text-muted mt-3">Lewati menunda giliran; status tetap Menunggu, bukan membatalkan kunjungan.</p>
+        <p id="pesanAksi" role="status" class="hidden mt-3 px-3 py-2 rounded-lg bg-sage-100 text-kecil text-sage-700"></p>
+
+        <div id="blokUbahStatus" class="border-t border-line/50 mt-5 pt-5">
+          <p class="text-kecil font-semibold text-ink mb-3">Pilihan ubah status</p>
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" data-ubah="menunggu" class="rounded-md"><span data-komponen="badgeStatus" data-status="menunggu" data-gaya="lembut"></span></button>
+            <button type="button" data-ubah="dipanggil" class="rounded-md"><span data-komponen="badgeStatus" data-status="dipanggil" data-gaya="lembut"></span></button>
+            <button type="button" data-ubah="diperiksa" class="rounded-md"><span data-komponen="badgeStatus" data-status="diperiksa" data-gaya="lembut"></span></button>
+            <button type="button" data-ubah="selesai" class="rounded-md"><span data-komponen="badgeStatus" data-status="selesai" data-gaya="lembut"></span></button>
+            <button type="button" data-ubah="batal" class="rounded-md"><span data-komponen="badgeStatus" data-status="batal" data-gaya="lembut"></span></button>
+          </div>
+          <p class="text-kecil text-muted mt-4">Perubahan ke Dibatalkan memerlukan konfirmasi.</p>
+        </div>
+      </section>
+
+      <section class="bg-white border border-line rounded-kartu p-6">
+        <div class="flex items-center justify-between">
+          <h2 class="text-seksiBesar font-semibold text-ink">Pelayanan per poli</h2>
+          <a href="jadwalDokter.html" class="text-isi font-medium text-sage-700 hover:underline">Jadwal dokter →</a>
+        </div>
+
+        <div class="mt-6">
+          <div id="perPoli"></div>
+          <p class="text-kecil text-muted pt-5">Nomor dan urutan antrian dihitung terpisah untuk setiap poli.</p>
+        </div>
+      </section>
+    </div>
+
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/resepsionis/umum.js"></script>
+  <script src="../js/resepsionis/operational.js"></script>
+</body>
+</html>

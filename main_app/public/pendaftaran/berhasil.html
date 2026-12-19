@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Ticket - Salina Klinik &amp; Kesehatan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../tailwindConfig.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-white text-ink font-sans antialiased">
+
+  <!-- Navbar dipasang otomatis oleh js/layout.js dari layouts/publik.html -->
+  <div data-layout="publik" data-judul="E-Ticket" data-kembali="pilihPoli.html" class="invisible">
+
+    <div id="blokTiket" class="hidden max-w-3xl mx-auto px-6 py-12 text-center">
+      <div class="w-11 h-11 rounded-full bg-sage-200 text-sage-700 flex items-center justify-center mx-auto font-bold">✓</div>
+
+      <h1 class="text-judul font-bold text-ink mt-4">Pendaftaran Berhasil!</h1>
+      <p class="text-kecil sm:text-isi text-muted mt-1">
+        Nomor antrian Anda telah terbit dan tersimpan otomatis di sistem Klinik Salina.
+      </p>
+
+      <div class="mt-8 border border-line rounded-kartu p-8 bg-white grid grid-cols-1 md:grid-cols-12 gap-8 items-start text-left">
+        <!-- Kiri: kode pendaftaran -->
+        <div class="md:col-span-5 md:border-r md:border-line/50 md:pr-6">
+          <p class="text-kecil text-muted">Kode pendaftaran</p>
+          <p id="tiketKode" class="text-seksi font-bold text-ink mt-1 tracking-wide"></p>
+          <p id="tiketWaktu" class="text-kecil text-muted mt-1"></p>
+          <div class="mt-5 space-y-3 text-isi">
+            <div><p class="text-kecil text-muted">Pasien</p><p id="tiketPasien" class="font-semibold text-ink"></p></div>
+            <div><p class="text-kecil text-muted">Tanggal kunjungan</p><p id="tiketTanggal" class="font-semibold text-ink"></p></div>
+            <div><p class="text-kecil text-muted">Jam · Dokter</p><p id="tiketJam" class="font-semibold text-ink"></p></div>
+            <div><p class="text-kecil text-muted">Lokasi</p><p id="tiketLokasi" class="font-semibold text-ink"></p></div>
+          </div>
+        </div>
+
+        <!-- Kanan: QR code & nomor antrean -->
+        <div class="md:col-span-7 flex flex-col items-center justify-center text-center">
+          <p class="text-kecil text-muted mb-3">Nomor antrean Anda</p>
+
+          <div class="p-4 bg-sage-100 rounded-kartu inline-flex items-center justify-center">
+            <img id="tiketQr" alt="QR Code" class="w-[110px] h-[110px] rounded-md">
+          </div>
+
+          <p id="tiketAntrean" class="text-nomor font-bold text-ink mt-4 tracking-tight"></p>
+
+          <p class="text-kecil font-semibold text-ink mt-3">Tunjukkan bukti ini kepada petugas saat tiba.</p>
+          <p class="text-kecil text-muted mt-1 max-w-xs">
+            Nomor antrean berlaku untuk <span id="tiketLayanan"></span> pada tanggal kunjungan yang tercantum.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a id="btnRuangPasien" href="../pasien/masuk.html" class="px-7 py-2.5 bg-sage-700 text-white rounded-lg text-isi font-medium hover:opacity-95">Lihat antrian saya</a>
+        <a href="pilihPoli.html" class="px-7 py-2.5 border border-muted/40 rounded-lg text-isi font-medium text-ink hover:bg-sage-50">Daftar kunjungan lain</a>
+      </div>
+    </div>
+
+    <!-- Dipakai bila e-ticket dibuka ulang lewat tautan ?kode=... -->
+    <div id="blokCari" class="hidden max-w-sm mx-auto px-6 py-12">
+      <h1 class="text-judul font-bold text-ink">Buka e-ticket</h1>
+      <p class="text-isi text-muted mt-1">Masukkan tanggal lahir pasien untuk menampilkan tiket <strong id="kodeCari" class="text-ink"></strong>.</p>
+      <div id="pesanError" class="hidden mt-4 p-3 rounded-lg bg-status-batal-bg text-status-batal-text text-isi"></div>
+      <form id="formCari" class="mt-4 space-y-3">
+        <input type="date" id="lahirCari" required class="w-full px-3.5 py-2.5 border border-muted/40 rounded-lg text-isi focus:outline-none focus:border-sage-700">
+        <button type="submit" class="w-full py-2.5 bg-sage-700 text-white rounded-lg text-isi font-medium">Tampilkan e-ticket</button>
+      </form>
+    </div>
+
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/vendor/qrcode.js"></script>
+  <script src="../js/pendaftaran/state.js"></script>
+  <script src="../js/pendaftaran/berhasil.js"></script>
+</body>
+</html>

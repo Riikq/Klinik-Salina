@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Pasien - Salina Klinik &amp; Kesehatan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../tailwindConfig.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-sage-50 text-ink font-sans">
+
+  <!-- Layout (sidebar, topbar, footer) dipasang otomatis oleh js/layout.js dari layouts/pasien.html -->
+  <div data-layout="pasien" data-aktif="dashboard" data-breadcrumb='[["Pasien"],["Dashboard"]]' class="invisible">
+
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+        <h2 id="sapaan" class="text-judul font-bold text-ink">Selamat datang</h2>
+        <p class="text-isi text-muted">Informasi kunjungan Anda, dalam satu tempat.</p>
+      </div>
+      <div class="sm:text-right text-kecil">
+        <p data-tanggal-hari-ini class="font-semibold text-ink"></p>
+        <p data-diperbarui class="text-muted"></p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- ANTRIAN AKTIF -->
+      <div class="lg:col-span-2 bg-white border border-line rounded-kartu p-6 flex flex-col justify-between">
+        <div id="kosongAktif" class="hidden py-10 text-center">
+          <h3 class="text-seksi font-semibold text-ink">Antrian aktif</h3>
+          <p class="text-isi text-muted mt-2">Anda belum memiliki antrian aktif.</p>
+          <a href="../pendaftaran/pilihPoli.html" class="inline-block mt-5 px-6 py-2.5 bg-sage-700 hover:bg-sage-800 text-white font-medium text-isi rounded-lg transition">Daftar kunjungan</a>
+        </div>
+
+        <div id="isiAktif" class="contents">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <h3 class="text-seksi font-semibold text-ink">Antrian aktif</h3>
+              <span id="aktifBadge"></span>
+            </div>
+
+            <div id="aktifKartu"></div>
+
+            <div class="grid grid-cols-2 gap-y-4 gap-x-6 py-5 border-b border-line/50 text-isi">
+              <div><p class="text-kecil text-muted">Dokter</p><p id="aktifDokter" class="font-medium text-ink"></p></div>
+              <div><p class="text-kecil text-muted">Layanan</p><p id="aktifLayanan" class="font-medium text-ink"></p></div>
+              <div><p class="text-kecil text-muted">Tanggal</p><p id="aktifTanggal" class="font-medium text-ink"></p></div>
+              <div><p class="text-kecil text-muted">Jam kunjungan</p><p id="aktifJam" class="font-medium text-ink"></p></div>
+            </div>
+
+            <div class="py-5">
+              <p id="aktifLokasi" class="text-kecil text-muted mb-3"></p>
+              <div class="bg-sage-50 border border-line rounded-lg p-4">
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                  <div><p class="text-kecil text-muted">Sedang dipanggil</p><p id="posDipanggil" class="text-isi font-bold text-ink"></p></div>
+                  <div><p class="text-kecil text-muted">Sebelum Anda</p><p id="posSebelum" class="text-isi font-bold text-ink"></p></div>
+                </div>
+                <div id="posUrutan" class="grid text-center text-kecil pt-2 border-t-2 border-line relative"></div>
+                <p class="text-kecil text-muted mt-3">Urutan dihitung per poli, bukan seluruh klinik.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-kecil text-muted mb-3">
+              Pelayanan berbeda dari slot kunjungan. Panggilan mengikuti urutan dan durasi pemeriksaan.
+            </p>
+            <a id="aktifDetail" href="kunjungan.html" class="block w-full text-center bg-sage-700 hover:bg-sage-800 text-white font-medium text-isi py-2.5 rounded-lg transition">
+              Lihat detail kunjungan
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFIL & RINGKASAN -->
+      <div class="space-y-6">
+        <div class="bg-white border border-line rounded-kartu p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-seksi font-semibold text-ink">Profil pasien</h3>
+            <a href="profile.html" class="text-kecil text-muted hover:text-ink">Lihat profil →</a>
+          </div>
+          <div class="flex items-center gap-3 pb-4 border-b border-line/50">
+            <div id="profInisial" class="w-10 h-10 rounded-full bg-sage-100 text-sage-700 font-bold text-isi flex items-center justify-center"></div>
+            <div>
+              <p id="profNama" class="font-semibold text-isi text-ink"></p>
+              <p id="profJkUsia" class="text-kecil text-muted"></p>
+            </div>
+          </div>
+          <div class="space-y-3 pt-4 text-kecil">
+            <div><p class="text-muted">Nomor rekam medis</p><p id="profRm" class="font-semibold text-ink text-isi"></p></div>
+            <div><p class="text-muted">Nomor BPJS</p><p id="profBpjs" class="font-semibold text-ink text-isi"></p></div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-muted">Kepesertaan BPJS</span>
+              <span id="profChipBpjs" class="px-2 py-0.5 text-kecil font-medium rounded border"></span>
+            </div>
+          </div>
+        </div>
+
+        <div id="catatanAktif" class="px-2 hidden">
+          <p id="catatanJudul" class="text-kecil font-semibold text-ink flex items-center gap-1.5"></p>
+          <p id="catatanIsi" class="text-kecil text-muted mt-1 leading-relaxed"></p>
+        </div>
+
+        <div class="bg-white border border-line rounded-kartu p-6">
+          <h3 class="text-seksi font-semibold text-ink mb-4">Ringkasan riwayat</h3>
+          <div class="grid grid-cols-2 gap-4 pb-4 border-b border-line/50">
+            <div><p class="text-kecil text-muted">Kunjungan selesai</p><p id="ringSelesai" class="text-seksi font-bold text-ink"></p></div>
+            <div><p class="text-kecil text-muted">Terakhir berkunjung</p><p id="ringTerakhir" class="text-seksi font-bold text-ink"></p></div>
+          </div>
+          <p class="text-kecil text-muted pt-3">
+            <span id="ringBatal">0</span> pendaftaran dibatalkan · <a href="kunjungan.html" class="underline hover:text-ink">Lihat riwayat →</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABEL KUNJUNGAN SEBELUMNYA -->
+    <div class="bg-white border border-line rounded-kartu p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-seksi font-semibold text-ink">Kunjungan sebelumnya</h3>
+        <a href="kunjungan.html" class="text-kecil text-muted hover:text-ink">Semua riwayat →</a>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-isi">
+          <thead>
+            <tr class="border-b border-line text-kecil text-muted">
+              <th class="py-3 font-medium">Tanggal / nomor</th>
+              <th class="py-3 font-medium">Poli / dokter</th>
+              <th class="py-3 font-medium">Jam · WIB</th>
+              <th class="py-3 font-medium">Status antrian</th>
+              <th class="py-3 font-medium text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tabelSebelumnya" class="divide-y divide-line/50 text-kecil"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/pasien/dashboard.js"></script>
+</body>
+</html>

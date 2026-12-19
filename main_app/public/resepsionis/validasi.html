@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validasi & Check-in - Salina Klinik &amp; Kesehatan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../tailwindConfig.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-sage-50 text-ink font-sans">
+
+  <!-- Layout (sidebar, topbar, footer) dipasang otomatis oleh js/layout.js dari layouts/reseptionis.html -->
+  <div data-layout="reseptionis" data-aktif="validasi" data-breadcrumb='[["Resepsionis"],["Validasi &amp; check-in"]]' class="invisible">
+
+    <div data-komponen="headerHalaman" data-judul="Validasi &amp; check-in" data-deskripsi="Cocokkan pendaftaran, identitas, dan kepesertaan sebelum pelayanan."></div>
+
+    <a href="dashboard.html" class="inline-flex items-center gap-1.5 text-isi font-semibold text-sage-700 hover:underline">← Kembali ke dashboard</a>
+
+    <!-- Temukan pendaftaran -->
+    <section class="bg-white border border-line rounded-kartu p-6">
+      <h2 class="text-seksiBesar font-semibold text-ink">Temukan pendaftaran</h2>
+      <label for="kataKunci" class="block text-isi font-medium text-ink mt-6 mb-2">Kode pendaftaran, NIK, atau no. RM</label>
+      <div class="flex flex-col md:flex-row gap-4">
+        <div class="relative flex-1">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"><span data-komponen="ikon" data-nama="cari" data-ukuran="w-4 h-4"></span></span>
+          <input id="kataKunci" type="text" placeholder="Contoh: SLN-261212-001" class="w-full pl-10 pr-3.5 py-2.5 border border-line rounded-lg text-isi text-ink placeholder:text-muted focus:outline-none focus:border-sage-700">
+        </div>
+        <button type="button" id="btnCari" class="px-6 py-2.5 bg-sage-700 text-white rounded-lg text-isi font-semibold hover:bg-sage-800 transition">Cari pendaftaran</button>
+      </div>
+      <p class="text-kecil text-muted mt-3">NIK dan BPJS disamarkan pada daftar umum.</p>
+      <p id="hasilCari" role="status" class="text-kecil text-muted mt-5"></p>
+      <div id="chipHasil" class="flex flex-wrap gap-2 mt-3"></div>
+    </section>
+
+    <div id="blokHasil" class="hidden grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
+
+      <!-- Kiri: data pendaftaran + catatan -->
+      <div class="lg:col-span-3 space-y-8">
+        <section class="bg-white border border-line rounded-kartu p-6">
+          <h2 class="text-seksiBesar font-semibold text-ink">Data pendaftaran</h2>
+
+          <div class="flex items-start justify-between gap-4 mt-6">
+            <div>
+              <p id="valNama" class="text-seksiBesar font-semibold text-ink"></p>
+              <p id="valRmKode" class="text-isi text-muted mt-3"></p>
+            </div>
+            <div id="valBadge"></div>
+          </div>
+
+          <div class="border-t border-line/50 mt-5 pt-5 space-y-5">
+            <div class="grid grid-cols-2 gap-x-6 gap-y-5">
+            <div><p class="text-kecil text-muted">Poli / nomor antrian</p><p id="valPoliNomor" class="text-isi font-semibold text-ink mt-1"></p></div>
+            <div><p class="text-kecil text-muted">Dokter</p><p id="valDokter" class="text-isi font-semibold text-ink mt-1"></p></div>
+          </div>
+            <div class="grid grid-cols-2 gap-x-6 gap-y-5">
+            <div><p class="text-kecil text-muted">Tanggal</p><p id="valTanggal" class="text-isi font-semibold text-ink mt-1"></p></div>
+            <div><p class="text-kecil text-muted">Jam</p><p id="valJam" class="text-isi font-semibold text-ink mt-1"></p></div>
+          </div>
+          </div>
+          <div class="border-t border-line/50 mt-5 pt-5 space-y-5">
+            <div class="grid grid-cols-2 gap-x-6 gap-y-5">
+            <div><p class="text-kecil text-muted">NIK (disamarkan)</p><p id="valNik" class="text-isi font-semibold text-ink mt-1"></p></div>
+            <div><p class="text-kecil text-muted">Tanggal lahir</p><p id="valLahir" class="text-isi font-semibold text-ink mt-1"></p></div>
+          </div>
+            <div><p class="text-kecil text-muted">Nomor BPJS</p><p id="valBpjs" class="text-isi font-semibold text-ink mt-1"></p></div>
+          </div>
+        </section>
+
+        <div class="flex items-start gap-3 px-2">
+          <span class="text-sage-700 mt-0.5"><span data-komponen="ikon" data-nama="info" data-ukuran="w-5 h-5"></span></span>
+          <div>
+            <p class="text-isi font-semibold text-ink">Status pendaftaran ≠ status antrian</p>
+            <p id="catatanStatus" class="text-isi text-muted mt-2 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kanan: pemeriksaan petugas -->
+      <section class="lg:col-span-2 bg-white border border-line rounded-kartu p-6">
+        <h2 class="text-seksiBesar font-semibold text-ink">Pemeriksaan petugas</h2>
+
+        <div class="space-y-5 mt-6 pb-5 border-b border-line/50">
+          <div data-cek="identitas" class="flex items-start gap-3 rounded-lg">
+            <span data-ikon-cek class="text-muted mt-0.5"><span data-komponen="ikon" data-nama="centang" data-ukuran="w-5 h-5"></span></span>
+            <div>
+              <p class="text-isi font-semibold text-ink">Identitas sesuai</p>
+              <p class="text-kecil text-muted mt-1">Nama dan tanggal lahir cocok dengan identitas. Klik untuk menandai.</p>
+            </div>
+          </div>
+          <div data-cek="kunjungan" class="flex items-start gap-3 rounded-lg">
+            <span data-ikon-cek class="text-muted mt-0.5"><span data-komponen="ikon" data-nama="centang" data-ukuran="w-5 h-5"></span></span>
+            <div>
+              <p class="text-isi font-semibold text-ink">Data kunjungan sesuai</p>
+              <p class="text-kecil text-muted mt-1">Poli, dokter, dan jadwal dikonfirmasi pasien.</p>
+            </div>
+          </div>
+          <div data-cek="bpjs" class="flex items-start gap-3 rounded-lg">
+            <span data-ikon-cek class="text-muted mt-0.5"><span data-komponen="ikon" data-nama="centang" data-ukuran="w-5 h-5"></span></span>
+            <div>
+              <p class="text-isi font-semibold text-ink">BPJS aktif</p>
+              <p class="text-kecil text-muted mt-1">Nomor peserta cocok dengan kartu BPJS.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 space-y-5">
+          <div class="flex items-center justify-between">
+            <p class="text-isi text-ink">Status pendaftaran</p>
+            <span id="valChip" class="px-2.5 py-1 text-kecil font-medium rounded-md bg-sage-100 text-sage-700"></span>
+          </div>
+          <div><p class="text-kecil text-muted">Check-in tercatat</p><p id="valCheckin" class="text-isi font-semibold text-ink mt-1"></p></div>
+          <div><p class="text-kecil text-muted">Diverifikasi oleh</p><p id="valPetugas" class="text-isi font-semibold text-ink mt-1"></p></div>
+        </div>
+
+        <p id="valTeksAksi" class="text-center text-isi font-semibold text-muted mt-6"></p>
+        <button type="button" id="btnValidasi" class="hidden w-full mt-4 px-6 py-2.5 bg-sage-700 text-white rounded-lg text-isi font-semibold hover:bg-sage-800 transition">Validasi &amp; check-in sekarang</button>
+        <a id="btnBukaAntrian" href="dashboard.html" class="block text-center mt-4 py-2.5 rounded-lg border border-line text-isi font-semibold text-sage-700 hover:bg-sage-50 transition">Buka antrian pasien</a>
+        <p id="valCatatan" class="text-kecil text-muted mt-4"></p>
+      </section>
+    </div>
+
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/resepsionis/umum.js"></script>
+  <script src="../js/resepsionis/validasi.js"></script>
+</body>
+</html>

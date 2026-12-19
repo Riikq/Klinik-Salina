@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Pasien - Salina Klinik &amp; Kesehatan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../tailwindConfig.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-sage-50 text-ink font-sans">
+
+  <!-- Layout (sidebar, topbar, footer) dipasang otomatis oleh js/layout.js dari layouts/reseptionis.html -->
+  <div data-layout="reseptionis" data-aktif="dataPasien" data-breadcrumb='[["Resepsionis"],["Data pasien"]]' class="invisible">
+
+    <div data-komponen="headerHalaman" data-judul="Data pasien" data-deskripsi="Temukan identitas dan riwayat antrian pasien dengan aman."></div>
+
+    <div>
+      <label for="cari" class="block text-isi font-medium text-ink mb-2">Cari pasien</label>
+      <div class="flex flex-col md:flex-row gap-3">
+        <div class="relative flex-1">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"><span data-komponen="ikon" data-nama="cari" data-ukuran="w-4 h-4"></span></span>
+          <input id="cari" type="text" placeholder="Nama, NIK, atau no. RM" class="w-full pl-10 pr-3.5 py-2.5 border border-line rounded-lg text-isi text-ink placeholder:text-muted focus:outline-none focus:border-sage-700">
+        </div>
+        <select id="filterJk" class="pilih-kustom px-3.5 py-2.5 border border-line rounded-lg text-isi text-ink bg-white focus:outline-none focus:border-sage-700">
+          <option value="all">Semua pasien</option>
+          <option value="perempuan">Perempuan</option>
+          <option value="laki-laki">Laki-laki</option>
+        </select>
+        <button type="button" id="btnTambah" class="px-6 py-2.5 bg-sage-700 text-white rounded-lg text-isi font-semibold hover:bg-sage-800 transition">Tambah data pasien</button>
+      </div>
+      <p class="text-kecil text-muted mt-3">NIK dan BPJS disamarkan pada daftar umum.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
+
+      <!-- Daftar pasien -->
+      <section class="lg:col-span-2 bg-white border border-line rounded-kartu p-6">
+        <h2 class="text-seksiBesar font-semibold text-ink">Daftar pasien</h2>
+        <div id="daftarPasien" class="space-y-4 mt-6"></div>
+        <p id="infoDaftar" class="text-kecil text-muted mt-6"></p>
+        <select id="pilihHalaman" class="pilih-kustom px-3.5 py-2.5 border border-line rounded-lg text-isi text-ink bg-white focus:outline-none focus:border-sage-700 mt-4">
+          <option value="1">Halaman 1</option>
+        </select>
+      </section>
+
+      <!-- Detail + riwayat -->
+      <div class="lg:col-span-3 space-y-6">
+        <section class="bg-white border border-line rounded-kartu p-6">
+          <h2 class="text-seksiBesar font-semibold text-ink">Detail pasien terpilih</h2>
+
+          <div class="flex items-start justify-between gap-4 mt-6 pb-5 border-b border-line/50">
+            <div>
+              <p id="detNama" class="text-seksiBesar font-semibold text-ink"></p>
+              <p id="detRmJk" class="text-isi text-muted mt-2"></p>
+            </div>
+            <button type="button" id="btnUbah" class="px-5 py-2.5 bg-white text-sage-700 border border-line rounded-lg text-isi font-semibold hover:bg-sage-50 transition">Ubah data</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-x-6 gap-y-5 mt-5 pb-5 border-b border-line/50">
+            <div><p class="text-kecil text-muted">Tanggal lahir</p><p id="detLahir" class="text-isi font-semibold text-ink mt-1"></p></div>
+            <div><p class="text-kecil text-muted">NIK</p><p id="detNik" class="text-isi font-semibold text-ink mt-1"></p></div>
+            <div><p class="text-kecil text-muted">WhatsApp</p><p id="detWa" class="text-isi font-semibold text-ink mt-1"></p></div>
+            <div><p class="text-kecil text-muted">Email</p><p id="detEmail" class="text-isi font-semibold text-ink mt-1 break-all"></p></div>
+            <div class="col-span-2"><p class="text-kecil text-muted">Alamat</p><p id="detAlamat" class="text-isi font-semibold text-ink mt-1"></p></div>
+          </div>
+
+          <div class="mt-5">
+            <div class="flex items-start justify-between">
+              <div><p class="text-kecil text-muted">BPJS Kesehatan</p><p id="detBpjs" class="text-isi font-semibold text-ink mt-1"></p></div>
+              <span id="chipBpjs" class="px-2.5 py-1 text-kecil font-medium rounded-md bg-sage-100 text-sage-700"></span>
+            </div>
+            <p class="text-kecil text-muted mt-4">Data sensitif disamarkan. Tidak ada penghapusan pasien dari halaman ini.</p>
+          </div>
+        </section>
+
+        <section id="blokPerubahan" class="hidden bg-status-menunggu-bg border border-status-menunggu-border rounded-kartu p-6">
+          <h2 class="text-seksi font-semibold text-ink">Pengajuan perubahan data dari pasien</h2>
+          <div id="daftarPerubahan" class="mt-4 space-y-3"></div>
+        </section>
+
+        <section class="bg-white border border-line rounded-kartu p-6">
+          <div class="flex items-center justify-between">
+            <h2 class="text-seksiBesar font-semibold text-ink">Riwayat antrian pasien</h2>
+            <a id="linkSemua" href="dashboard.html" class="text-isi font-medium text-sage-700 hover:underline"></a>
+          </div>
+          <div id="daftarRiwayat" class="mt-5"></div>
+        </section>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MODAL TAMBAH / UBAH PASIEN -->
+  <div id="modalPasien" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
+    <form id="formPasien" class="bg-white rounded-kartu w-full max-w-lg max-h-[90vh] overflow-y-auto p-6" novalidate>
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="judulModalPasien" class="text-seksiBesar font-semibold text-ink">Tambah data pasien</h3>
+        <button type="button" data-tutup-pasien class="text-muted hover:text-ink text-lg">&times;</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="sm:col-span-2"><label for="fNama" class="block text-kecil font-medium text-ink mb-1">Nama lengkap</label>
+          <input id="fNama" type="text" maxlength="200" class="w-full px-3 py-2 border border-line rounded-lg text-isi text-ink focus:outline-none focus:border-sage-700"></div>
+        <div><label for="fJk" class="block text-kecil font-medium text-ink mb-1">Jenis kelamin</label>
+          <select id="fJk" class="w-full px-3 py-2 border border-line rounded-lg text-isi text-ink bg-white focus:outline-none focus:border-sage-700">
+            <option value="perempuan">Perempuan</option><option value="laki-laki">Laki-laki</option></select></div>
+        <div><label for="fLahir" class="block text-kecil font-medium text-ink mb-1">Tanggal lahir</label>
+          <input id="fLahir" type="date" class="w-full px-3 py-2 border border-line rounded-lg text-isi text-ink focus:outline-none focus:border-sage-700"></div>
+        <div><label for="fWa" class="block text-kecil font-medium text-ink mb-1">Nomor WhatsApp</label>
+          <input id="fWa" type="tel" placeholder="08xxxxxxxxxx" class="w-full px-3 py-2 border border-line rounded-lg text-isi text-ink focus:outline-none focus:border-sage-700"></div>
+        <div><label for="fEmail" class="block text-kecil font-medium text-ink mb-1">Email (opsional)</label>
+          <input id="fEmail" type="email" class="w-full px-3 py-2 border border-line rounded-lg text-isi text-ink focus:outline-none focus:border-sage-700"></div>
+        <div class="sm:col-span-2"><label for="fAlamat" class="block text-kecil font-medium text-ink mb-1">Alamat (opsional)</label>
+          <input id="fAlamat" type="text" maxlength="500" class="w-full px-3 py-2 border border-line rounded-lg text-isi text-ink focus:outline-none focus:border-sage-700"></div>
+        <div><label for="fNik" class="block text-kecil font-medium text-ink mb-1">NIK (16 digit, opsional)</label>
+          <input id="fNik" type="text" inputmode="numeric" maxlength="16" class="w-full px-3 py-2 border border-line rounded-lg text-isi text-ink focus:outline-none focus:border-sage-700"></div>
+        <div><label for="fBpjs" class="block text-kecil font-medium text-ink mb-1">No. BPJS (13 digit, opsional)</label>
+          <input id="fBpjs" type="text" inputmode="numeric" maxlength="13" class="w-full px-3 py-2 border border-line rounded-lg text-isi text-ink focus:outline-none focus:border-sage-700"></div>
+      </div>
+      <p id="catatanFormPasien" class="text-kecil text-muted mt-3"></p>
+      <p id="galatFormPasien" class="hidden mt-3 px-3 py-2 rounded-lg bg-status-batal-bg text-status-batal-text text-kecil"></p>
+      <div class="flex justify-end gap-3 mt-5">
+        <button type="button" data-tutup-pasien class="px-4 py-2 text-isi font-medium text-muted hover:bg-sage-100 rounded-lg">Batal</button>
+        <button type="submit" id="btnSimpanPasien" class="px-5 py-2 text-isi font-semibold bg-sage-700 hover:bg-sage-800 text-white rounded-lg">Simpan</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/resepsionis/umum.js"></script>
+  <script src="../js/resepsionis/dataPasien.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konfirmasi - Salina Klinik &amp; Kesehatan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../tailwindConfig.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-white text-ink font-sans antialiased">
+
+  <!-- Navbar dipasang otomatis oleh js/layout.js dari layouts/publik.html -->
+  <div data-layout="publik" data-judul="Konfirmasi" data-kembali="isiData.html" class="invisible">
+
+    <div class="max-w-5xl mx-auto px-6 py-8">
+      <h1 class="text-judul font-bold text-ink">Konfirmasi</h1>
+      <div data-komponen="indikatorLangkah" data-langkah="4"></div>
+
+      <div id="pesanError" class="hidden mb-4 p-3 rounded-lg bg-status-batal-bg text-status-batal-text text-isi"></div>
+
+      <form id="formKonfirmasi" class="mt-6 space-y-6" novalidate>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Ringkasan kunjungan -->
+          <div class="border border-line rounded-kartu p-6 bg-white space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-semibold text-seksi text-ink">Ringkasan kunjungan</h2>
+              <a href="pilihPoli.html" class="text-kecil text-sage-700 underline hover:opacity-80">Ubah Data</a>
+            </div>
+            <div>
+            <p class="text-kecil text-muted">Layanan</p>
+            <p data-isi="layanan" class="text-isi font-medium text-ink mt-0.5"></p>
+          </div>
+            <div class="pb-3 border-b border-line/50">
+              <p class="text-kecil text-muted">Jenis pasien</p>
+              <p data-isi="jenis_pasien" class="text-isi font-medium text-ink mt-0.5"></p>
+            </div>
+            <div>
+            <p class="text-kecil text-muted">Dokter</p>
+            <p data-isi="dokter" class="text-isi font-medium text-ink mt-0.5"></p>
+          </div>
+            <div>
+            <p class="text-kecil text-muted">Tanggal kunjungan</p>
+            <p data-isi="tanggal" class="text-isi font-medium text-ink mt-0.5"></p>
+          </div>
+            <div>
+            <p class="text-kecil text-muted">Waktu kunjungan</p>
+            <p data-isi="jam" class="text-isi font-medium text-ink mt-0.5"></p>
+          </div>
+            <div>
+              <p class="text-kecil text-muted">Lokasi</p>
+              <p data-isi="lokasi" class="text-isi font-medium text-ink mt-0.5"></p>
+            </div>
+          </div>
+
+          <!-- Identitas pasien -->
+          <div class="border border-line rounded-kartu p-6 bg-white space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-semibold text-seksi text-ink">Identitas pasien</h2>
+              <a href="isiData.html" class="text-kecil text-sage-700 underline hover:opacity-80">Ubah Data</a>
+            </div>
+            <div>
+            <p class="text-kecil text-muted">Nama Lengkap</p>
+            <p data-isi="nama_lengkap" class="text-isi font-medium text-ink mt-0.5"></p>
+          </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+            <p class="text-kecil text-muted">Tanggal Lahir</p>
+            <p data-isi="tanggal_lahir" class="text-isi font-medium text-ink mt-0.5"></p>
+          </div>
+              <div>
+            <p class="text-kecil text-muted">Jenis Kelamin</p>
+            <p data-isi="jenis_kelamin" class="text-isi font-medium text-ink mt-0.5"></p>
+          </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+            <p class="text-kecil text-muted">Nomor WhatsApp</p>
+            <p data-isi="whatsapp" class="text-isi font-medium text-ink mt-0.5"></p>
+          </div>
+              <div>
+            <p class="text-kecil text-muted">Email</p>
+            <p data-isi="email" class="text-isi font-medium text-ink mt-0.5"></p>
+          </div>
+            </div>
+            <div>
+            <p class="text-kecil text-muted">Alamat Domisili</p>
+            <p data-isi="alamat" class="text-isi font-medium text-ink mt-0.5"></p>
+          </div>
+            <div id="barisKeluhan" class="hidden">
+            <p class="text-kecil text-muted">Keluhan utama</p>
+            <p data-isi="keluhan" class="text-isi font-medium text-ink mt-0.5"></p>
+          </div>
+          </div>
+        </div>
+
+        <!-- Persetujuan -->
+        <label class="flex items-center gap-3 p-4 border border-line rounded-kartu bg-white cursor-pointer">
+          <input type="checkbox" id="setuju" class="w-4 h-4 accent-sage-700 rounded">
+          <span class="text-kecil sm:text-isi text-ink">
+            Saya menyatakan data yang diisi benar dan menyetujui penggunaan data untuk pelayanan klinik.
+          </span>
+        </label>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <a href="isiData.html" class="px-7 py-2.5 border border-muted/40 rounded-lg text-isi font-medium text-ink hover:bg-sage-50">Kembali</a>
+          <button type="submit" class="px-7 py-2.5 bg-sage-700 text-white rounded-lg text-isi font-medium hover:opacity-95">Daftar Sekarang</button>
+        </div>
+        <p id="infoProses" class="hidden text-kecil text-muted text-right" role="status">Sedang memproses pendaftaran. Mohon tunggu dan jangan tutup halaman ini.</p>
+      </form>
+    </div>
+
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/pendaftaran/state.js"></script>
+  <script src="../js/pendaftaran/konfirmasi.js"></script>
+</body>
+</html>
