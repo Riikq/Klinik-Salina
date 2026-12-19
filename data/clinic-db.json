@@ -1,0 +1,2890 @@
+{
+  "departments": [
+    {
+      "id": 1,
+      "code": "U",
+      "name": "Poli Umum",
+      "description": "Pemeriksaan kesehatan umum, konsultasi penyakit akut & kronis.",
+      "is_active": true
+    },
+    {
+      "id": 2,
+      "code": "G",
+      "name": "Poli Gigi",
+      "description": "Konsultasi kesehatan gigi dan mulut, scaling, serta tambal gigi.",
+      "is_active": true
+    },
+    {
+      "id": 3,
+      "code": "A",
+      "name": "Poli Anak",
+      "description": "Tumbuh kembang anak, imunisasi, dan pemeriksaan pediatrik.",
+      "is_active": true
+    }
+  ],
+  "locations": [
+    {
+      "id": 1,
+      "nama_lokasi": "Ruang Poli Umum 1",
+      "jenis_lokasi": "Poliklinik",
+      "alamat": "Lt. 1 Sayap Barat",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "nama_lokasi": "Ruang Poli Gigi",
+      "jenis_lokasi": "Poliklinik",
+      "alamat": "Lt. 1 Sayap Timur",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "nama_lokasi": "Ruang Poli Anak",
+      "jenis_lokasi": "Poliklinik",
+      "alamat": "Lt. 1 Sayap Tengah",
+      "status": "active"
+    },
+    {
+      "id": 4,
+      "nama_lokasi": "IGD Utama",
+      "jenis_lokasi": "IGD",
+      "alamat": "Lt. 1 Pintu Darurat",
+      "status": "active"
+    },
+    {
+      "id": 5,
+      "nama_lokasi": "VIP-01",
+      "jenis_lokasi": "Bed",
+      "alamat": "Lt. 2 Rawat Inap VIP",
+      "status": "active"
+    },
+    {
+      "id": 6,
+      "nama_lokasi": "VIP-02",
+      "jenis_lokasi": "Bed",
+      "alamat": "Lt. 2 Rawat Inap VIP",
+      "status": "active"
+    },
+    {
+      "id": 7,
+      "nama_lokasi": "KLS1-01",
+      "jenis_lokasi": "Bed",
+      "alamat": "Lt. 2 Rawat Inap Kelas 1",
+      "status": "active"
+    },
+    {
+      "id": 8,
+      "nama_lokasi": "KLS1-02",
+      "jenis_lokasi": "Bed",
+      "alamat": "Lt. 2 Rawat Inap Kelas 1",
+      "status": "active"
+    },
+    {
+      "id": 9,
+      "nama_lokasi": "KLS2-01",
+      "jenis_lokasi": "Bed",
+      "alamat": "Lt. 2 Rawat Inap Kelas 2",
+      "status": "active"
+    },
+    {
+      "id": 10,
+      "nama_lokasi": "KLS2-02",
+      "jenis_lokasi": "Bed",
+      "alamat": "Lt. 2 Rawat Inap Kelas 2",
+      "status": "active"
+    },
+    {
+      "id": 11,
+      "nama_lokasi": "KLS3-01",
+      "jenis_lokasi": "Bed",
+      "alamat": "Lt. 2 Rawat Inap Kelas 3",
+      "status": "active"
+    },
+    {
+      "id": 12,
+      "nama_lokasi": "ISO-01",
+      "jenis_lokasi": "Bed",
+      "alamat": "Lt. 2 Ruang Isolasi",
+      "status": "active"
+    },
+    {
+      "id": 13,
+      "nama_lokasi": "OK-01",
+      "jenis_lokasi": "Ruang Operasi",
+      "alamat": "Lt. 3 Bedah Sentral",
+      "status": "active"
+    },
+    {
+      "id": 14,
+      "nama_lokasi": "OK-02",
+      "jenis_lokasi": "Ruang Operasi",
+      "alamat": "Lt. 3 Bedah Sentral",
+      "status": "active"
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "dr. Andi Pratama",
+      "username": "andi.pratama",
+      "email": "dokter@klinik.test",
+      "role": "manager",
+      "jabatan": "Manager Umum",
+      "specialization": "Dokter Umum",
+      "license_number": "STR-123456",
+      "department_id": 1,
+      "status_akun": "aktif",
+      "permissions": [
+        "antrian.lihat",
+        "antrian.kelola",
+        "pendaftaran.validasi",
+        "pasien.lihat",
+        "pasien.kelola",
+        "jadwal.lihat",
+        "igd",
+        "rawat_jalan",
+        "rawat_inap",
+        "ruang_operasi",
+        "validasi_operasi"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "drg. Siti Rahma",
+      "username": "siti.rahma",
+      "email": "siti.rahma@klinik.test",
+      "role": "doctor",
+      "jabatan": "Dokter Gigi",
+      "specialization": "Dokter Gigi",
+      "license_number": "STR-209412",
+      "department_id": 2,
+      "status_akun": "aktif",
+      "permissions": [
+        "antrian.lihat",
+        "pasien.lihat",
+        "rawat_jalan"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "dr. Budi Santoso, Sp.A",
+      "username": "budi.santoso",
+      "email": "budi.santoso@klinik.test",
+      "role": "doctor",
+      "jabatan": "Dokter Spesialis Anak",
+      "specialization": "Spesialis Anak",
+      "license_number": "STR-318804",
+      "department_id": 3,
+      "status_akun": "aktif",
+      "permissions": [
+        "antrian.lihat",
+        "pasien.lihat",
+        "rawat_jalan",
+        "rawat_inap"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Ns. Dewi Lestari",
+      "username": "dewi.lestari",
+      "email": "dewi.perawat@klinik.test",
+      "role": "nurse",
+      "jabatan": "Perawat Triase & Bangsal",
+      "specialization": "Perawat IGD",
+      "license_number": "STR-442190",
+      "department_id": 1,
+      "status_akun": "aktif",
+      "permissions": [
+        "antrian.lihat",
+        "pasien.lihat",
+        "igd",
+        "rawat_inap"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Rina Kartika",
+      "username": "rina.resepsionis",
+      "email": "resepsionis@klinik.test",
+      "role": "receptionist",
+      "jabatan": "Resepsionis",
+      "specialization": "Admisi & Pendaftaran",
+      "license_number": "ADM-1029",
+      "department_id": 1,
+      "status_akun": "aktif",
+      "permissions": [
+        "antrian.lihat",
+        "antrian.kelola",
+        "pendaftaran.validasi",
+        "pasien.lihat",
+        "pasien.kelola",
+        "jadwal.lihat"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "dr. Hendra Kusuma, Sp.B",
+      "username": "hendra.bedah",
+      "email": "hendra.bedah@klinik.test",
+      "role": "doctor",
+      "jabatan": "Dokter Bedah Umum",
+      "specialization": "Spesialis Bedah",
+      "license_number": "STR-559201",
+      "department_id": 1,
+      "status_akun": "aktif",
+      "permissions": [
+        "pasien.lihat",
+        "rawat_inap",
+        "ruang_operasi",
+        "validasi_operasi"
+      ]
+    }
+  ],
+  "patients": [
+    {
+      "id": 1,
+      "mrn": "RM-000001",
+      "national_id": "3174011405900003",
+      "first_name": "Raka",
+      "last_name": "Wijaya",
+      "dob": "1990-05-14",
+      "gender": "male",
+      "blood_type": "O+",
+      "phone": "081288412201",
+      "email": "raka.wijaya@example.id",
+      "address": "Jl. Kemang Raya No. 42, Jakarta Selatan",
+      "emergency_contact_name": "Dina Wijaya",
+      "emergency_contact_phone": "081288412209",
+      "insurance_provider": "BPJS Kesehatan",
+      "insurance_number": "0002148893102",
+      "status": "active",
+      "created_at": "2026-11-02T08:15:00.000Z",
+      "updated_at": "2026-11-02T08:15:00.000Z"
+    },
+    {
+      "id": 2,
+      "mrn": "RM-000002",
+      "national_id": "3174025808860011",
+      "first_name": "Ratna",
+      "last_name": "Puspita",
+      "dob": "1986-08-18",
+      "gender": "female",
+      "blood_type": "A+",
+      "phone": "081355209142",
+      "email": "ratna.puspita@example.id",
+      "address": "Jl. Tebet Barat Dalam No. 17, Jakarta Selatan",
+      "emergency_contact_name": "Hendra Puspita",
+      "emergency_contact_phone": "081355209100",
+      "insurance_provider": "Prudential Health",
+      "insurance_number": "PRU-88412093",
+      "status": "active",
+      "created_at": "2026-11-14T09:20:00.000Z",
+      "updated_at": "2026-11-14T09:20:00.000Z"
+    },
+    {
+      "id": 3,
+      "mrn": "RM-000003",
+      "national_id": "3275031102190005",
+      "first_name": "Fajar",
+      "last_name": "Nugroho",
+      "dob": "2019-02-11",
+      "gender": "male",
+      "blood_type": "B+",
+      "phone": "081577034421",
+      "email": "ibu.fajar@example.id",
+      "address": "Jl. Bintaro Utama Blok E2, Tangerang Selatan",
+      "emergency_contact_name": "Sri Nugroho",
+      "emergency_contact_phone": "081577034421",
+      "insurance_provider": "BPJS Kesehatan",
+      "insurance_number": "0003398120441",
+      "status": "active",
+      "created_at": "2026-11-29T10:05:00.000Z",
+      "updated_at": "2026-11-29T10:05:00.000Z"
+    },
+    {
+      "id": 4,
+      "mrn": "RM-000004",
+      "national_id": "3171042309720002",
+      "first_name": "Bambang",
+      "last_name": "Sutrisno",
+      "dob": "1972-09-23",
+      "gender": "male",
+      "blood_type": "AB+",
+      "phone": "081194026618",
+      "email": "bambang.s@example.id",
+      "address": "Jl. Menteng Dalam No. 9, Jakarta Pusat",
+      "emergency_contact_name": "Yuli Sutrisno",
+      "emergency_contact_phone": "081194026619",
+      "insurance_provider": "BPJS Kesehatan",
+      "insurance_number": "0001884209114",
+      "status": "active",
+      "created_at": "2026-12-04T07:50:00.000Z",
+      "updated_at": "2026-12-04T07:50:00.000Z"
+    },
+    {
+      "id": 5,
+      "mrn": "RM-000005",
+      "national_id": "3173056201980008",
+      "first_name": "Alya",
+      "last_name": "Maharani",
+      "dob": "1998-01-22",
+      "gender": "female",
+      "blood_type": "O-",
+      "phone": "081722093188",
+      "email": "alya.maharani@example.id",
+      "address": "Jl. Radio Dalam Raya No. 64, Jakarta Selatan",
+      "emergency_contact_name": "Tariq Maharani",
+      "emergency_contact_phone": "081722093189",
+      "insurance_provider": "Umum / Tunai",
+      "insurance_number": null,
+      "status": "active",
+      "created_at": "2026-12-11T13:12:00.000Z",
+      "updated_at": "2026-12-11T13:12:00.000Z"
+    }
+  ],
+  "schedules": [
+    {
+      "id": 1,
+      "department_id": 1,
+      "doctor_id": 1,
+      "location_id": 1,
+      "tanggal": "2026-12-19",
+      "waktu_mulai": "08:00",
+      "waktu_selesai": "23:00",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "department_id": 2,
+      "doctor_id": 2,
+      "location_id": 2,
+      "tanggal": "2026-12-19",
+      "waktu_mulai": "09:00",
+      "waktu_selesai": "22:00",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "department_id": 3,
+      "doctor_id": 3,
+      "location_id": 3,
+      "tanggal": "2026-12-19",
+      "waktu_mulai": "08:30",
+      "waktu_selesai": "22:00",
+      "status": "active"
+    },
+    {
+      "id": 4,
+      "department_id": 1,
+      "doctor_id": 1,
+      "location_id": 1,
+      "tanggal": "2026-12-20",
+      "waktu_mulai": "08:00",
+      "waktu_selesai": "14:00",
+      "status": "active"
+    },
+    {
+      "id": 5,
+      "department_id": 2,
+      "doctor_id": 2,
+      "location_id": 2,
+      "tanggal": "2026-12-20",
+      "waktu_mulai": "09:00",
+      "waktu_selesai": "15:00",
+      "status": "active"
+    },
+    {
+      "id": 6,
+      "department_id": 3,
+      "doctor_id": 3,
+      "location_id": 3,
+      "tanggal": "2026-12-20",
+      "waktu_mulai": "08:30",
+      "waktu_selesai": "14:30",
+      "status": "active"
+    },
+    {
+      "id": 7,
+      "department_id": 1,
+      "doctor_id": 1,
+      "location_id": 1,
+      "tanggal": "2026-12-21",
+      "waktu_mulai": "08:00",
+      "waktu_selesai": "14:00",
+      "status": "active"
+    },
+    {
+      "id": 8,
+      "department_id": 2,
+      "doctor_id": 2,
+      "location_id": 2,
+      "tanggal": "2026-12-21",
+      "waktu_mulai": "09:00",
+      "waktu_selesai": "15:00",
+      "status": "active"
+    },
+    {
+      "id": 9,
+      "department_id": 3,
+      "doctor_id": 3,
+      "location_id": 3,
+      "tanggal": "2026-12-21",
+      "waktu_mulai": "08:30",
+      "waktu_selesai": "14:30",
+      "status": "active"
+    },
+    {
+      "id": 10,
+      "department_id": 1,
+      "doctor_id": 1,
+      "location_id": 1,
+      "tanggal": "2026-12-22",
+      "waktu_mulai": "08:00",
+      "waktu_selesai": "14:00",
+      "status": "active"
+    },
+    {
+      "id": 11,
+      "department_id": 2,
+      "doctor_id": 2,
+      "location_id": 2,
+      "tanggal": "2026-12-22",
+      "waktu_mulai": "09:00",
+      "waktu_selesai": "15:00",
+      "status": "active"
+    },
+    {
+      "id": 12,
+      "department_id": 3,
+      "doctor_id": 3,
+      "location_id": 3,
+      "tanggal": "2026-12-22",
+      "waktu_mulai": "08:30",
+      "waktu_selesai": "14:30",
+      "status": "active"
+    }
+  ],
+  "slots": [
+    {
+      "id": 1,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T08:00:00",
+      "waktu_selesai": "2026-12-19T08:30:00",
+      "status": "busy"
+    },
+    {
+      "id": 2,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T08:30:00",
+      "waktu_selesai": "2026-12-19T09:00:00",
+      "status": "busy"
+    },
+    {
+      "id": 3,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T09:00:00",
+      "waktu_selesai": "2026-12-19T09:30:00",
+      "status": "busy"
+    },
+    {
+      "id": 4,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T09:30:00",
+      "waktu_selesai": "2026-12-19T10:00:00",
+      "status": "free"
+    },
+    {
+      "id": 5,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T10:00:00",
+      "waktu_selesai": "2026-12-19T10:30:00",
+      "status": "free"
+    },
+    {
+      "id": 6,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T10:30:00",
+      "waktu_selesai": "2026-12-19T11:00:00",
+      "status": "free"
+    },
+    {
+      "id": 7,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T11:00:00",
+      "waktu_selesai": "2026-12-19T11:30:00",
+      "status": "free"
+    },
+    {
+      "id": 8,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T11:30:00",
+      "waktu_selesai": "2026-12-19T12:00:00",
+      "status": "free"
+    },
+    {
+      "id": 9,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T12:00:00",
+      "waktu_selesai": "2026-12-19T12:30:00",
+      "status": "free"
+    },
+    {
+      "id": 10,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T12:30:00",
+      "waktu_selesai": "2026-12-19T13:00:00",
+      "status": "free"
+    },
+    {
+      "id": 11,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T13:00:00",
+      "waktu_selesai": "2026-12-19T13:30:00",
+      "status": "free"
+    },
+    {
+      "id": 12,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T13:30:00",
+      "waktu_selesai": "2026-12-19T14:00:00",
+      "status": "free"
+    },
+    {
+      "id": 13,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T14:00:00",
+      "waktu_selesai": "2026-12-19T14:30:00",
+      "status": "free"
+    },
+    {
+      "id": 14,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T14:30:00",
+      "waktu_selesai": "2026-12-19T15:00:00",
+      "status": "free"
+    },
+    {
+      "id": 15,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T15:00:00",
+      "waktu_selesai": "2026-12-19T15:30:00",
+      "status": "free"
+    },
+    {
+      "id": 16,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T15:30:00",
+      "waktu_selesai": "2026-12-19T16:00:00",
+      "status": "free"
+    },
+    {
+      "id": 17,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T16:00:00",
+      "waktu_selesai": "2026-12-19T16:30:00",
+      "status": "free"
+    },
+    {
+      "id": 18,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T16:30:00",
+      "waktu_selesai": "2026-12-19T17:00:00",
+      "status": "free"
+    },
+    {
+      "id": 19,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T17:00:00",
+      "waktu_selesai": "2026-12-19T17:30:00",
+      "status": "free"
+    },
+    {
+      "id": 20,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T17:30:00",
+      "waktu_selesai": "2026-12-19T18:00:00",
+      "status": "free"
+    },
+    {
+      "id": 21,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T18:00:00",
+      "waktu_selesai": "2026-12-19T18:30:00",
+      "status": "free"
+    },
+    {
+      "id": 22,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T18:30:00",
+      "waktu_selesai": "2026-12-19T19:00:00",
+      "status": "free"
+    },
+    {
+      "id": 23,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T19:00:00",
+      "waktu_selesai": "2026-12-19T19:30:00",
+      "status": "free"
+    },
+    {
+      "id": 24,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T19:30:00",
+      "waktu_selesai": "2026-12-19T20:00:00",
+      "status": "free"
+    },
+    {
+      "id": 25,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T20:00:00",
+      "waktu_selesai": "2026-12-19T20:30:00",
+      "status": "free"
+    },
+    {
+      "id": 26,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T20:30:00",
+      "waktu_selesai": "2026-12-19T21:00:00",
+      "status": "free"
+    },
+    {
+      "id": 27,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T21:00:00",
+      "waktu_selesai": "2026-12-19T21:30:00",
+      "status": "free"
+    },
+    {
+      "id": 28,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T21:30:00",
+      "waktu_selesai": "2026-12-19T22:00:00",
+      "status": "free"
+    },
+    {
+      "id": 29,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T22:00:00",
+      "waktu_selesai": "2026-12-19T22:30:00",
+      "status": "free"
+    },
+    {
+      "id": 30,
+      "schedule_id": 1,
+      "waktu_mulai": "2026-12-19T22:30:00",
+      "waktu_selesai": "2026-12-19T23:00:00",
+      "status": "free"
+    },
+    {
+      "id": 31,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T09:00:00",
+      "waktu_selesai": "2026-12-19T09:30:00",
+      "status": "busy"
+    },
+    {
+      "id": 32,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T09:30:00",
+      "waktu_selesai": "2026-12-19T10:00:00",
+      "status": "free"
+    },
+    {
+      "id": 33,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T10:00:00",
+      "waktu_selesai": "2026-12-19T10:30:00",
+      "status": "free"
+    },
+    {
+      "id": 34,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T10:30:00",
+      "waktu_selesai": "2026-12-19T11:00:00",
+      "status": "free"
+    },
+    {
+      "id": 35,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T11:00:00",
+      "waktu_selesai": "2026-12-19T11:30:00",
+      "status": "free"
+    },
+    {
+      "id": 36,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T11:30:00",
+      "waktu_selesai": "2026-12-19T12:00:00",
+      "status": "free"
+    },
+    {
+      "id": 37,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T12:00:00",
+      "waktu_selesai": "2026-12-19T12:30:00",
+      "status": "free"
+    },
+    {
+      "id": 38,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T12:30:00",
+      "waktu_selesai": "2026-12-19T13:00:00",
+      "status": "free"
+    },
+    {
+      "id": 39,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T13:00:00",
+      "waktu_selesai": "2026-12-19T13:30:00",
+      "status": "free"
+    },
+    {
+      "id": 40,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T13:30:00",
+      "waktu_selesai": "2026-12-19T14:00:00",
+      "status": "free"
+    },
+    {
+      "id": 41,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T14:00:00",
+      "waktu_selesai": "2026-12-19T14:30:00",
+      "status": "free"
+    },
+    {
+      "id": 42,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T14:30:00",
+      "waktu_selesai": "2026-12-19T15:00:00",
+      "status": "free"
+    },
+    {
+      "id": 43,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T15:00:00",
+      "waktu_selesai": "2026-12-19T15:30:00",
+      "status": "free"
+    },
+    {
+      "id": 44,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T15:30:00",
+      "waktu_selesai": "2026-12-19T16:00:00",
+      "status": "free"
+    },
+    {
+      "id": 45,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T16:00:00",
+      "waktu_selesai": "2026-12-19T16:30:00",
+      "status": "free"
+    },
+    {
+      "id": 46,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T16:30:00",
+      "waktu_selesai": "2026-12-19T17:00:00",
+      "status": "free"
+    },
+    {
+      "id": 47,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T17:00:00",
+      "waktu_selesai": "2026-12-19T17:30:00",
+      "status": "free"
+    },
+    {
+      "id": 48,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T17:30:00",
+      "waktu_selesai": "2026-12-19T18:00:00",
+      "status": "free"
+    },
+    {
+      "id": 49,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T18:00:00",
+      "waktu_selesai": "2026-12-19T18:30:00",
+      "status": "free"
+    },
+    {
+      "id": 50,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T18:30:00",
+      "waktu_selesai": "2026-12-19T19:00:00",
+      "status": "free"
+    },
+    {
+      "id": 51,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T19:00:00",
+      "waktu_selesai": "2026-12-19T19:30:00",
+      "status": "free"
+    },
+    {
+      "id": 52,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T19:30:00",
+      "waktu_selesai": "2026-12-19T20:00:00",
+      "status": "free"
+    },
+    {
+      "id": 53,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T20:00:00",
+      "waktu_selesai": "2026-12-19T20:30:00",
+      "status": "free"
+    },
+    {
+      "id": 54,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T20:30:00",
+      "waktu_selesai": "2026-12-19T21:00:00",
+      "status": "free"
+    },
+    {
+      "id": 55,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T21:00:00",
+      "waktu_selesai": "2026-12-19T21:30:00",
+      "status": "free"
+    },
+    {
+      "id": 56,
+      "schedule_id": 2,
+      "waktu_mulai": "2026-12-19T21:30:00",
+      "waktu_selesai": "2026-12-19T22:00:00",
+      "status": "free"
+    },
+    {
+      "id": 57,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T08:30:00",
+      "waktu_selesai": "2026-12-19T09:00:00",
+      "status": "busy"
+    },
+    {
+      "id": 58,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T09:00:00",
+      "waktu_selesai": "2026-12-19T09:30:00",
+      "status": "free"
+    },
+    {
+      "id": 59,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T09:30:00",
+      "waktu_selesai": "2026-12-19T10:00:00",
+      "status": "free"
+    },
+    {
+      "id": 60,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T10:00:00",
+      "waktu_selesai": "2026-12-19T10:30:00",
+      "status": "free"
+    },
+    {
+      "id": 61,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T10:30:00",
+      "waktu_selesai": "2026-12-19T11:00:00",
+      "status": "free"
+    },
+    {
+      "id": 62,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T11:00:00",
+      "waktu_selesai": "2026-12-19T11:30:00",
+      "status": "free"
+    },
+    {
+      "id": 63,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T11:30:00",
+      "waktu_selesai": "2026-12-19T12:00:00",
+      "status": "free"
+    },
+    {
+      "id": 64,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T12:00:00",
+      "waktu_selesai": "2026-12-19T12:30:00",
+      "status": "free"
+    },
+    {
+      "id": 65,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T12:30:00",
+      "waktu_selesai": "2026-12-19T13:00:00",
+      "status": "free"
+    },
+    {
+      "id": 66,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T13:00:00",
+      "waktu_selesai": "2026-12-19T13:30:00",
+      "status": "free"
+    },
+    {
+      "id": 67,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T13:30:00",
+      "waktu_selesai": "2026-12-19T14:00:00",
+      "status": "free"
+    },
+    {
+      "id": 68,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T14:00:00",
+      "waktu_selesai": "2026-12-19T14:30:00",
+      "status": "free"
+    },
+    {
+      "id": 69,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T14:30:00",
+      "waktu_selesai": "2026-12-19T15:00:00",
+      "status": "free"
+    },
+    {
+      "id": 70,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T15:00:00",
+      "waktu_selesai": "2026-12-19T15:30:00",
+      "status": "free"
+    },
+    {
+      "id": 71,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T15:30:00",
+      "waktu_selesai": "2026-12-19T16:00:00",
+      "status": "free"
+    },
+    {
+      "id": 72,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T16:00:00",
+      "waktu_selesai": "2026-12-19T16:30:00",
+      "status": "free"
+    },
+    {
+      "id": 73,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T16:30:00",
+      "waktu_selesai": "2026-12-19T17:00:00",
+      "status": "free"
+    },
+    {
+      "id": 74,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T17:00:00",
+      "waktu_selesai": "2026-12-19T17:30:00",
+      "status": "free"
+    },
+    {
+      "id": 75,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T17:30:00",
+      "waktu_selesai": "2026-12-19T18:00:00",
+      "status": "free"
+    },
+    {
+      "id": 76,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T18:00:00",
+      "waktu_selesai": "2026-12-19T18:30:00",
+      "status": "free"
+    },
+    {
+      "id": 77,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T18:30:00",
+      "waktu_selesai": "2026-12-19T19:00:00",
+      "status": "free"
+    },
+    {
+      "id": 78,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T19:00:00",
+      "waktu_selesai": "2026-12-19T19:30:00",
+      "status": "free"
+    },
+    {
+      "id": 79,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T19:30:00",
+      "waktu_selesai": "2026-12-19T20:00:00",
+      "status": "free"
+    },
+    {
+      "id": 80,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T20:00:00",
+      "waktu_selesai": "2026-12-19T20:30:00",
+      "status": "free"
+    },
+    {
+      "id": 81,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T20:30:00",
+      "waktu_selesai": "2026-12-19T21:00:00",
+      "status": "free"
+    },
+    {
+      "id": 82,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T21:00:00",
+      "waktu_selesai": "2026-12-19T21:30:00",
+      "status": "free"
+    },
+    {
+      "id": 83,
+      "schedule_id": 3,
+      "waktu_mulai": "2026-12-19T21:30:00",
+      "waktu_selesai": "2026-12-19T22:00:00",
+      "status": "free"
+    },
+    {
+      "id": 84,
+      "schedule_id": 4,
+      "waktu_mulai": "2026-12-20T08:00:00",
+      "waktu_selesai": "2026-12-20T08:30:00",
+      "status": "free"
+    },
+    {
+      "id": 85,
+      "schedule_id": 4,
+      "waktu_mulai": "2026-12-20T08:30:00",
+      "waktu_selesai": "2026-12-20T09:00:00",
+      "status": "free"
+    },
+    {
+      "id": 86,
+      "schedule_id": 4,
+      "waktu_mulai": "2026-12-20T09:00:00",
+      "waktu_selesai": "2026-12-20T09:30:00",
+      "status": "free"
+    },
+    {
+      "id": 87,
+      "schedule_id": 4,
+      "waktu_mulai": "2026-12-20T09:30:00",
+      "waktu_selesai": "2026-12-20T10:00:00",
+      "status": "free"
+    },
+    {
+      "id": 88,
+      "schedule_id": 4,
+      "waktu_mulai": "2026-12-20T10:00:00",
+      "waktu_selesai": "2026-12-20T10:30:00",
+      "status": "free"
+    },
+    {
+      "id": 89,
+      "schedule_id": 4,
+      "waktu_mulai": "2026-12-20T10:30:00",
+      "waktu_selesai": "2026-12-20T11:00:00",
+      "status": "free"
+    },
+    {
+      "id": 90,
+      "schedule_id": 4,
+      "waktu_mulai": "2026-12-20T11:00:00",
+      "waktu_selesai": "2026-12-20T11:30:00",
+      "status": "free"
+    },
+    {
+      "id": 91,
+      "schedule_id": 4,
+      "waktu_mulai": "2026-12-20T11:30:00",
+      "waktu_selesai": "2026-12-20T12:00:00",
+      "status": "free"
+    },
+    {
+      "id": 92,
+      "schedule_id": 4,
+      "waktu_mulai": "2026-12-20T12:00:00",
+      "waktu_selesai": "2026-12-20T12:30:00",
+      "status": "free"
+    },
+    {
+      "id": 93,
+      "schedule_id": 4,
+      "waktu_mulai": "2026-12-20T12:30:00",
+      "waktu_selesai": "2026-12-20T13:00:00",
+      "status": "free"
+    },
+    {
+      "id": 94,
+      "schedule_id": 4,
+      "waktu_mulai": "2026-12-20T13:00:00",
+      "waktu_selesai": "2026-12-20T13:30:00",
+      "status": "free"
+    },
+    {
+      "id": 95,
+      "schedule_id": 4,
+      "waktu_mulai": "2026-12-20T13:30:00",
+      "waktu_selesai": "2026-12-20T14:00:00",
+      "status": "free"
+    },
+    {
+      "id": 96,
+      "schedule_id": 5,
+      "waktu_mulai": "2026-12-20T09:00:00",
+      "waktu_selesai": "2026-12-20T09:30:00",
+      "status": "free"
+    },
+    {
+      "id": 97,
+      "schedule_id": 5,
+      "waktu_mulai": "2026-12-20T09:30:00",
+      "waktu_selesai": "2026-12-20T10:00:00",
+      "status": "free"
+    },
+    {
+      "id": 98,
+      "schedule_id": 5,
+      "waktu_mulai": "2026-12-20T10:00:00",
+      "waktu_selesai": "2026-12-20T10:30:00",
+      "status": "free"
+    },
+    {
+      "id": 99,
+      "schedule_id": 5,
+      "waktu_mulai": "2026-12-20T10:30:00",
+      "waktu_selesai": "2026-12-20T11:00:00",
+      "status": "free"
+    },
+    {
+      "id": 100,
+      "schedule_id": 5,
+      "waktu_mulai": "2026-12-20T11:00:00",
+      "waktu_selesai": "2026-12-20T11:30:00",
+      "status": "free"
+    },
+    {
+      "id": 101,
+      "schedule_id": 5,
+      "waktu_mulai": "2026-12-20T11:30:00",
+      "waktu_selesai": "2026-12-20T12:00:00",
+      "status": "free"
+    },
+    {
+      "id": 102,
+      "schedule_id": 5,
+      "waktu_mulai": "2026-12-20T12:00:00",
+      "waktu_selesai": "2026-12-20T12:30:00",
+      "status": "free"
+    },
+    {
+      "id": 103,
+      "schedule_id": 5,
+      "waktu_mulai": "2026-12-20T12:30:00",
+      "waktu_selesai": "2026-12-20T13:00:00",
+      "status": "free"
+    },
+    {
+      "id": 104,
+      "schedule_id": 5,
+      "waktu_mulai": "2026-12-20T13:00:00",
+      "waktu_selesai": "2026-12-20T13:30:00",
+      "status": "free"
+    },
+    {
+      "id": 105,
+      "schedule_id": 5,
+      "waktu_mulai": "2026-12-20T13:30:00",
+      "waktu_selesai": "2026-12-20T14:00:00",
+      "status": "free"
+    },
+    {
+      "id": 106,
+      "schedule_id": 5,
+      "waktu_mulai": "2026-12-20T14:00:00",
+      "waktu_selesai": "2026-12-20T14:30:00",
+      "status": "free"
+    },
+    {
+      "id": 107,
+      "schedule_id": 5,
+      "waktu_mulai": "2026-12-20T14:30:00",
+      "waktu_selesai": "2026-12-20T15:00:00",
+      "status": "free"
+    },
+    {
+      "id": 108,
+      "schedule_id": 6,
+      "waktu_mulai": "2026-12-20T08:30:00",
+      "waktu_selesai": "2026-12-20T09:00:00",
+      "status": "free"
+    },
+    {
+      "id": 109,
+      "schedule_id": 6,
+      "waktu_mulai": "2026-12-20T09:00:00",
+      "waktu_selesai": "2026-12-20T09:30:00",
+      "status": "free"
+    },
+    {
+      "id": 110,
+      "schedule_id": 6,
+      "waktu_mulai": "2026-12-20T09:30:00",
+      "waktu_selesai": "2026-12-20T10:00:00",
+      "status": "free"
+    },
+    {
+      "id": 111,
+      "schedule_id": 6,
+      "waktu_mulai": "2026-12-20T10:00:00",
+      "waktu_selesai": "2026-12-20T10:30:00",
+      "status": "free"
+    },
+    {
+      "id": 112,
+      "schedule_id": 6,
+      "waktu_mulai": "2026-12-20T10:30:00",
+      "waktu_selesai": "2026-12-20T11:00:00",
+      "status": "free"
+    },
+    {
+      "id": 113,
+      "schedule_id": 6,
+      "waktu_mulai": "2026-12-20T11:00:00",
+      "waktu_selesai": "2026-12-20T11:30:00",
+      "status": "free"
+    },
+    {
+      "id": 114,
+      "schedule_id": 6,
+      "waktu_mulai": "2026-12-20T11:30:00",
+      "waktu_selesai": "2026-12-20T12:00:00",
+      "status": "free"
+    },
+    {
+      "id": 115,
+      "schedule_id": 6,
+      "waktu_mulai": "2026-12-20T12:00:00",
+      "waktu_selesai": "2026-12-20T12:30:00",
+      "status": "free"
+    },
+    {
+      "id": 116,
+      "schedule_id": 6,
+      "waktu_mulai": "2026-12-20T12:30:00",
+      "waktu_selesai": "2026-12-20T13:00:00",
+      "status": "free"
+    },
+    {
+      "id": 117,
+      "schedule_id": 6,
+      "waktu_mulai": "2026-12-20T13:00:00",
+      "waktu_selesai": "2026-12-20T13:30:00",
+      "status": "free"
+    },
+    {
+      "id": 118,
+      "schedule_id": 6,
+      "waktu_mulai": "2026-12-20T13:30:00",
+      "waktu_selesai": "2026-12-20T14:00:00",
+      "status": "free"
+    },
+    {
+      "id": 119,
+      "schedule_id": 6,
+      "waktu_mulai": "2026-12-20T14:00:00",
+      "waktu_selesai": "2026-12-20T14:30:00",
+      "status": "free"
+    },
+    {
+      "id": 120,
+      "schedule_id": 7,
+      "waktu_mulai": "2026-12-21T08:00:00",
+      "waktu_selesai": "2026-12-21T08:30:00",
+      "status": "free"
+    },
+    {
+      "id": 121,
+      "schedule_id": 7,
+      "waktu_mulai": "2026-12-21T08:30:00",
+      "waktu_selesai": "2026-12-21T09:00:00",
+      "status": "free"
+    },
+    {
+      "id": 122,
+      "schedule_id": 7,
+      "waktu_mulai": "2026-12-21T09:00:00",
+      "waktu_selesai": "2026-12-21T09:30:00",
+      "status": "free"
+    },
+    {
+      "id": 123,
+      "schedule_id": 7,
+      "waktu_mulai": "2026-12-21T09:30:00",
+      "waktu_selesai": "2026-12-21T10:00:00",
+      "status": "free"
+    },
+    {
+      "id": 124,
+      "schedule_id": 7,
+      "waktu_mulai": "2026-12-21T10:00:00",
+      "waktu_selesai": "2026-12-21T10:30:00",
+      "status": "free"
+    },
+    {
+      "id": 125,
+      "schedule_id": 7,
+      "waktu_mulai": "2026-12-21T10:30:00",
+      "waktu_selesai": "2026-12-21T11:00:00",
+      "status": "free"
+    },
+    {
+      "id": 126,
+      "schedule_id": 7,
+      "waktu_mulai": "2026-12-21T11:00:00",
+      "waktu_selesai": "2026-12-21T11:30:00",
+      "status": "free"
+    },
+    {
+      "id": 127,
+      "schedule_id": 7,
+      "waktu_mulai": "2026-12-21T11:30:00",
+      "waktu_selesai": "2026-12-21T12:00:00",
+      "status": "free"
+    },
+    {
+      "id": 128,
+      "schedule_id": 7,
+      "waktu_mulai": "2026-12-21T12:00:00",
+      "waktu_selesai": "2026-12-21T12:30:00",
+      "status": "free"
+    },
+    {
+      "id": 129,
+      "schedule_id": 7,
+      "waktu_mulai": "2026-12-21T12:30:00",
+      "waktu_selesai": "2026-12-21T13:00:00",
+      "status": "free"
+    },
+    {
+      "id": 130,
+      "schedule_id": 7,
+      "waktu_mulai": "2026-12-21T13:00:00",
+      "waktu_selesai": "2026-12-21T13:30:00",
+      "status": "free"
+    },
+    {
+      "id": 131,
+      "schedule_id": 7,
+      "waktu_mulai": "2026-12-21T13:30:00",
+      "waktu_selesai": "2026-12-21T14:00:00",
+      "status": "free"
+    },
+    {
+      "id": 132,
+      "schedule_id": 8,
+      "waktu_mulai": "2026-12-21T09:00:00",
+      "waktu_selesai": "2026-12-21T09:30:00",
+      "status": "free"
+    },
+    {
+      "id": 133,
+      "schedule_id": 8,
+      "waktu_mulai": "2026-12-21T09:30:00",
+      "waktu_selesai": "2026-12-21T10:00:00",
+      "status": "free"
+    },
+    {
+      "id": 134,
+      "schedule_id": 8,
+      "waktu_mulai": "2026-12-21T10:00:00",
+      "waktu_selesai": "2026-12-21T10:30:00",
+      "status": "free"
+    },
+    {
+      "id": 135,
+      "schedule_id": 8,
+      "waktu_mulai": "2026-12-21T10:30:00",
+      "waktu_selesai": "2026-12-21T11:00:00",
+      "status": "free"
+    },
+    {
+      "id": 136,
+      "schedule_id": 8,
+      "waktu_mulai": "2026-12-21T11:00:00",
+      "waktu_selesai": "2026-12-21T11:30:00",
+      "status": "free"
+    },
+    {
+      "id": 137,
+      "schedule_id": 8,
+      "waktu_mulai": "2026-12-21T11:30:00",
+      "waktu_selesai": "2026-12-21T12:00:00",
+      "status": "free"
+    },
+    {
+      "id": 138,
+      "schedule_id": 8,
+      "waktu_mulai": "2026-12-21T12:00:00",
+      "waktu_selesai": "2026-12-21T12:30:00",
+      "status": "free"
+    },
+    {
+      "id": 139,
+      "schedule_id": 8,
+      "waktu_mulai": "2026-12-21T12:30:00",
+      "waktu_selesai": "2026-12-21T13:00:00",
+      "status": "free"
+    },
+    {
+      "id": 140,
+      "schedule_id": 8,
+      "waktu_mulai": "2026-12-21T13:00:00",
+      "waktu_selesai": "2026-12-21T13:30:00",
+      "status": "free"
+    },
+    {
+      "id": 141,
+      "schedule_id": 8,
+      "waktu_mulai": "2026-12-21T13:30:00",
+      "waktu_selesai": "2026-12-21T14:00:00",
+      "status": "free"
+    },
+    {
+      "id": 142,
+      "schedule_id": 8,
+      "waktu_mulai": "2026-12-21T14:00:00",
+      "waktu_selesai": "2026-12-21T14:30:00",
+      "status": "free"
+    },
+    {
+      "id": 143,
+      "schedule_id": 8,
+      "waktu_mulai": "2026-12-21T14:30:00",
+      "waktu_selesai": "2026-12-21T15:00:00",
+      "status": "free"
+    },
+    {
+      "id": 144,
+      "schedule_id": 9,
+      "waktu_mulai": "2026-12-21T08:30:00",
+      "waktu_selesai": "2026-12-21T09:00:00",
+      "status": "free"
+    },
+    {
+      "id": 145,
+      "schedule_id": 9,
+      "waktu_mulai": "2026-12-21T09:00:00",
+      "waktu_selesai": "2026-12-21T09:30:00",
+      "status": "free"
+    },
+    {
+      "id": 146,
+      "schedule_id": 9,
+      "waktu_mulai": "2026-12-21T09:30:00",
+      "waktu_selesai": "2026-12-21T10:00:00",
+      "status": "free"
+    },
+    {
+      "id": 147,
+      "schedule_id": 9,
+      "waktu_mulai": "2026-12-21T10:00:00",
+      "waktu_selesai": "2026-12-21T10:30:00",
+      "status": "free"
+    },
+    {
+      "id": 148,
+      "schedule_id": 9,
+      "waktu_mulai": "2026-12-21T10:30:00",
+      "waktu_selesai": "2026-12-21T11:00:00",
+      "status": "free"
+    },
+    {
+      "id": 149,
+      "schedule_id": 9,
+      "waktu_mulai": "2026-12-21T11:00:00",
+      "waktu_selesai": "2026-12-21T11:30:00",
+      "status": "free"
+    },
+    {
+      "id": 150,
+      "schedule_id": 9,
+      "waktu_mulai": "2026-12-21T11:30:00",
+      "waktu_selesai": "2026-12-21T12:00:00",
+      "status": "free"
+    },
+    {
+      "id": 151,
+      "schedule_id": 9,
+      "waktu_mulai": "2026-12-21T12:00:00",
+      "waktu_selesai": "2026-12-21T12:30:00",
+      "status": "free"
+    },
+    {
+      "id": 152,
+      "schedule_id": 9,
+      "waktu_mulai": "2026-12-21T12:30:00",
+      "waktu_selesai": "2026-12-21T13:00:00",
+      "status": "free"
+    },
+    {
+      "id": 153,
+      "schedule_id": 9,
+      "waktu_mulai": "2026-12-21T13:00:00",
+      "waktu_selesai": "2026-12-21T13:30:00",
+      "status": "free"
+    },
+    {
+      "id": 154,
+      "schedule_id": 9,
+      "waktu_mulai": "2026-12-21T13:30:00",
+      "waktu_selesai": "2026-12-21T14:00:00",
+      "status": "free"
+    },
+    {
+      "id": 155,
+      "schedule_id": 9,
+      "waktu_mulai": "2026-12-21T14:00:00",
+      "waktu_selesai": "2026-12-21T14:30:00",
+      "status": "free"
+    },
+    {
+      "id": 156,
+      "schedule_id": 10,
+      "waktu_mulai": "2026-12-22T08:00:00",
+      "waktu_selesai": "2026-12-22T08:30:00",
+      "status": "free"
+    },
+    {
+      "id": 157,
+      "schedule_id": 10,
+      "waktu_mulai": "2026-12-22T08:30:00",
+      "waktu_selesai": "2026-12-22T09:00:00",
+      "status": "free"
+    },
+    {
+      "id": 158,
+      "schedule_id": 10,
+      "waktu_mulai": "2026-12-22T09:00:00",
+      "waktu_selesai": "2026-12-22T09:30:00",
+      "status": "free"
+    },
+    {
+      "id": 159,
+      "schedule_id": 10,
+      "waktu_mulai": "2026-12-22T09:30:00",
+      "waktu_selesai": "2026-12-22T10:00:00",
+      "status": "free"
+    },
+    {
+      "id": 160,
+      "schedule_id": 10,
+      "waktu_mulai": "2026-12-22T10:00:00",
+      "waktu_selesai": "2026-12-22T10:30:00",
+      "status": "free"
+    },
+    {
+      "id": 161,
+      "schedule_id": 10,
+      "waktu_mulai": "2026-12-22T10:30:00",
+      "waktu_selesai": "2026-12-22T11:00:00",
+      "status": "free"
+    },
+    {
+      "id": 162,
+      "schedule_id": 10,
+      "waktu_mulai": "2026-12-22T11:00:00",
+      "waktu_selesai": "2026-12-22T11:30:00",
+      "status": "free"
+    },
+    {
+      "id": 163,
+      "schedule_id": 10,
+      "waktu_mulai": "2026-12-22T11:30:00",
+      "waktu_selesai": "2026-12-22T12:00:00",
+      "status": "free"
+    },
+    {
+      "id": 164,
+      "schedule_id": 10,
+      "waktu_mulai": "2026-12-22T12:00:00",
+      "waktu_selesai": "2026-12-22T12:30:00",
+      "status": "free"
+    },
+    {
+      "id": 165,
+      "schedule_id": 10,
+      "waktu_mulai": "2026-12-22T12:30:00",
+      "waktu_selesai": "2026-12-22T13:00:00",
+      "status": "free"
+    },
+    {
+      "id": 166,
+      "schedule_id": 10,
+      "waktu_mulai": "2026-12-22T13:00:00",
+      "waktu_selesai": "2026-12-22T13:30:00",
+      "status": "free"
+    },
+    {
+      "id": 167,
+      "schedule_id": 10,
+      "waktu_mulai": "2026-12-22T13:30:00",
+      "waktu_selesai": "2026-12-22T14:00:00",
+      "status": "free"
+    },
+    {
+      "id": 168,
+      "schedule_id": 11,
+      "waktu_mulai": "2026-12-22T09:00:00",
+      "waktu_selesai": "2026-12-22T09:30:00",
+      "status": "free"
+    },
+    {
+      "id": 169,
+      "schedule_id": 11,
+      "waktu_mulai": "2026-12-22T09:30:00",
+      "waktu_selesai": "2026-12-22T10:00:00",
+      "status": "free"
+    },
+    {
+      "id": 170,
+      "schedule_id": 11,
+      "waktu_mulai": "2026-12-22T10:00:00",
+      "waktu_selesai": "2026-12-22T10:30:00",
+      "status": "free"
+    },
+    {
+      "id": 171,
+      "schedule_id": 11,
+      "waktu_mulai": "2026-12-22T10:30:00",
+      "waktu_selesai": "2026-12-22T11:00:00",
+      "status": "free"
+    },
+    {
+      "id": 172,
+      "schedule_id": 11,
+      "waktu_mulai": "2026-12-22T11:00:00",
+      "waktu_selesai": "2026-12-22T11:30:00",
+      "status": "free"
+    },
+    {
+      "id": 173,
+      "schedule_id": 11,
+      "waktu_mulai": "2026-12-22T11:30:00",
+      "waktu_selesai": "2026-12-22T12:00:00",
+      "status": "free"
+    },
+    {
+      "id": 174,
+      "schedule_id": 11,
+      "waktu_mulai": "2026-12-22T12:00:00",
+      "waktu_selesai": "2026-12-22T12:30:00",
+      "status": "free"
+    },
+    {
+      "id": 175,
+      "schedule_id": 11,
+      "waktu_mulai": "2026-12-22T12:30:00",
+      "waktu_selesai": "2026-12-22T13:00:00",
+      "status": "free"
+    },
+    {
+      "id": 176,
+      "schedule_id": 11,
+      "waktu_mulai": "2026-12-22T13:00:00",
+      "waktu_selesai": "2026-12-22T13:30:00",
+      "status": "free"
+    },
+    {
+      "id": 177,
+      "schedule_id": 11,
+      "waktu_mulai": "2026-12-22T13:30:00",
+      "waktu_selesai": "2026-12-22T14:00:00",
+      "status": "free"
+    },
+    {
+      "id": 178,
+      "schedule_id": 11,
+      "waktu_mulai": "2026-12-22T14:00:00",
+      "waktu_selesai": "2026-12-22T14:30:00",
+      "status": "free"
+    },
+    {
+      "id": 179,
+      "schedule_id": 11,
+      "waktu_mulai": "2026-12-22T14:30:00",
+      "waktu_selesai": "2026-12-22T15:00:00",
+      "status": "free"
+    },
+    {
+      "id": 180,
+      "schedule_id": 12,
+      "waktu_mulai": "2026-12-22T08:30:00",
+      "waktu_selesai": "2026-12-22T09:00:00",
+      "status": "free"
+    },
+    {
+      "id": 181,
+      "schedule_id": 12,
+      "waktu_mulai": "2026-12-22T09:00:00",
+      "waktu_selesai": "2026-12-22T09:30:00",
+      "status": "free"
+    },
+    {
+      "id": 182,
+      "schedule_id": 12,
+      "waktu_mulai": "2026-12-22T09:30:00",
+      "waktu_selesai": "2026-12-22T10:00:00",
+      "status": "free"
+    },
+    {
+      "id": 183,
+      "schedule_id": 12,
+      "waktu_mulai": "2026-12-22T10:00:00",
+      "waktu_selesai": "2026-12-22T10:30:00",
+      "status": "free"
+    },
+    {
+      "id": 184,
+      "schedule_id": 12,
+      "waktu_mulai": "2026-12-22T10:30:00",
+      "waktu_selesai": "2026-12-22T11:00:00",
+      "status": "free"
+    },
+    {
+      "id": 185,
+      "schedule_id": 12,
+      "waktu_mulai": "2026-12-22T11:00:00",
+      "waktu_selesai": "2026-12-22T11:30:00",
+      "status": "free"
+    },
+    {
+      "id": 186,
+      "schedule_id": 12,
+      "waktu_mulai": "2026-12-22T11:30:00",
+      "waktu_selesai": "2026-12-22T12:00:00",
+      "status": "free"
+    },
+    {
+      "id": 187,
+      "schedule_id": 12,
+      "waktu_mulai": "2026-12-22T12:00:00",
+      "waktu_selesai": "2026-12-22T12:30:00",
+      "status": "free"
+    },
+    {
+      "id": 188,
+      "schedule_id": 12,
+      "waktu_mulai": "2026-12-22T12:30:00",
+      "waktu_selesai": "2026-12-22T13:00:00",
+      "status": "free"
+    },
+    {
+      "id": 189,
+      "schedule_id": 12,
+      "waktu_mulai": "2026-12-22T13:00:00",
+      "waktu_selesai": "2026-12-22T13:30:00",
+      "status": "free"
+    },
+    {
+      "id": 190,
+      "schedule_id": 12,
+      "waktu_mulai": "2026-12-22T13:30:00",
+      "waktu_selesai": "2026-12-22T14:00:00",
+      "status": "free"
+    },
+    {
+      "id": 191,
+      "schedule_id": 12,
+      "waktu_mulai": "2026-12-22T14:00:00",
+      "waktu_selesai": "2026-12-22T14:30:00",
+      "status": "free"
+    }
+  ],
+  "pendaftarans": [
+    {
+      "id": 1,
+      "kode_pendaftaran": "SLN-191226-001",
+      "patient_id": 1,
+      "schedule_id": 1,
+      "slot_id": 1,
+      "tanggal_kunjungan": "2026-12-19",
+      "jenis_pendaftaran": "online",
+      "status_pendaftaran": "terdaftar",
+      "waktu_daftar": "2026-12-19T10:20:26.110Z",
+      "waktu_checkin": "2026-12-19T10:42:26.110Z",
+      "validated_by": 5,
+      "waktu_batal": null,
+      "alasan_batal": null,
+      "keluhan": "Batuk kering menetap dan demam ringan sejak 3 hari",
+      "bpjs_verified": true
+    },
+    {
+      "id": 2,
+      "kode_pendaftaran": "SLN-191226-002",
+      "patient_id": 4,
+      "schedule_id": 1,
+      "slot_id": 2,
+      "tanggal_kunjungan": "2026-12-19",
+      "jenis_pendaftaran": "online",
+      "status_pendaftaran": "terdaftar",
+      "waktu_daftar": "2026-12-19T10:50:26.110Z",
+      "waktu_checkin": "2026-12-19T11:05:26.110Z",
+      "validated_by": 5,
+      "waktu_batal": null,
+      "alasan_batal": null,
+      "keluhan": "Tekanan darah tinggi (170/100) disertai sakit kepala bagian belakang",
+      "bpjs_verified": true
+    },
+    {
+      "id": 3,
+      "kode_pendaftaran": "SLN-191226-003",
+      "patient_id": 5,
+      "schedule_id": 1,
+      "slot_id": 3,
+      "tanggal_kunjungan": "2026-12-19",
+      "jenis_pendaftaran": "online",
+      "status_pendaftaran": "terdaftar",
+      "waktu_daftar": "2026-12-19T11:08:26.110Z",
+      "waktu_checkin": "2026-12-19T11:31:53.529Z",
+      "validated_by": 1,
+      "waktu_batal": null,
+      "alasan_batal": null,
+      "keluhan": "Kontrol ganti perban luka robek di lengan kiri bawah",
+      "bpjs_verified": true
+    },
+    {
+      "id": 4,
+      "kode_pendaftaran": "SLN-191226-004",
+      "patient_id": 2,
+      "schedule_id": 2,
+      "slot_id": 31,
+      "tanggal_kunjungan": "2026-12-19",
+      "jenis_pendaftaran": "offline",
+      "status_pendaftaran": "terdaftar",
+      "waktu_daftar": "2026-12-19T10:38:26.110Z",
+      "waktu_checkin": "2026-12-19T10:55:26.110Z",
+      "validated_by": 5,
+      "waktu_batal": null,
+      "alasan_batal": null,
+      "keluhan": "Gigi geraham bawah ngilu saat minum air dingin",
+      "bpjs_verified": false
+    },
+    {
+      "id": 5,
+      "kode_pendaftaran": "SLN-191226-005",
+      "patient_id": 3,
+      "schedule_id": 3,
+      "slot_id": 57,
+      "tanggal_kunjungan": "2026-12-19",
+      "jenis_pendaftaran": "online",
+      "status_pendaftaran": "selesai",
+      "waktu_daftar": "2026-12-19T09:35:26.110Z",
+      "waktu_checkin": "2026-12-19T09:45:26.110Z",
+      "validated_by": 5,
+      "waktu_batal": null,
+      "alasan_batal": null,
+      "keluhan": "Kontrol rutin anak dan evaluasi pertumbuhan",
+      "bpjs_verified": true
+    }
+  ],
+  "queues": [
+    {
+      "id": 1,
+      "patient_id": 1,
+      "department_id": 1,
+      "doctor_id": 1,
+      "pendaftaran_id": 1,
+      "schedule_id": 1,
+      "slot_id": 1,
+      "queue_date": "2026-12-19",
+      "queue_number": 1,
+      "queue_code": "U-001",
+      "priority": "normal",
+      "status": "in_consultation",
+      "skipped": false,
+      "visit_reason": "Batuk kering menetap dan demam ringan sejak 3 hari",
+      "called_at": "2026-12-19T10:48:26.110Z",
+      "completed_at": null,
+      "created_at": "2026-12-19T10:25:26.110Z"
+    },
+    {
+      "id": 2,
+      "patient_id": 4,
+      "department_id": 1,
+      "doctor_id": 1,
+      "pendaftaran_id": 2,
+      "schedule_id": 1,
+      "slot_id": 2,
+      "queue_date": "2026-12-19",
+      "queue_number": 2,
+      "queue_code": "U-002",
+      "priority": "urgent",
+      "status": "waiting",
+      "skipped": false,
+      "visit_reason": "Tekanan darah tinggi (170/100) disertai sakit kepala bagian belakang",
+      "called_at": null,
+      "completed_at": null,
+      "created_at": "2026-12-19T10:56:26.110Z"
+    },
+    {
+      "id": 3,
+      "patient_id": 5,
+      "department_id": 1,
+      "doctor_id": 1,
+      "pendaftaran_id": 3,
+      "schedule_id": 1,
+      "slot_id": 3,
+      "queue_date": "2026-12-19",
+      "queue_number": 3,
+      "queue_code": "U-003",
+      "priority": "normal",
+      "status": "waiting",
+      "skipped": false,
+      "visit_reason": "Kontrol ganti perban luka robek di lengan kiri bawah",
+      "called_at": null,
+      "completed_at": null,
+      "created_at": "2026-12-19T11:08:26.110Z"
+    },
+    {
+      "id": 4,
+      "patient_id": 2,
+      "department_id": 2,
+      "doctor_id": 2,
+      "pendaftaran_id": 4,
+      "schedule_id": 2,
+      "slot_id": 31,
+      "queue_date": "2026-12-19",
+      "queue_number": 1,
+      "queue_code": "G-001",
+      "priority": "normal",
+      "status": "called",
+      "skipped": false,
+      "visit_reason": "Gigi geraham bawah ngilu saat minum air dingin",
+      "called_at": "2026-12-19T11:22:26.110Z",
+      "completed_at": null,
+      "created_at": "2026-12-19T10:41:26.110Z"
+    },
+    {
+      "id": 5,
+      "patient_id": 3,
+      "department_id": 3,
+      "doctor_id": 3,
+      "pendaftaran_id": 5,
+      "schedule_id": 3,
+      "slot_id": 57,
+      "queue_date": "2026-12-19",
+      "queue_number": 1,
+      "queue_code": "A-001",
+      "priority": "normal",
+      "status": "completed",
+      "skipped": false,
+      "visit_reason": "Kontrol rutin anak dan evaluasi pertumbuhan",
+      "called_at": "2026-12-19T09:55:26.110Z",
+      "completed_at": "2026-12-19T10:22:26.110Z",
+      "created_at": "2026-12-19T09:40:26.110Z"
+    }
+  ],
+  "riwayat_antrians": [
+    {
+      "id": 1,
+      "queue_id": 1,
+      "status": "waiting",
+      "waktu_perubahan": "2026-12-19T10:25:26.110Z",
+      "diubah_oleh": 0,
+      "actor_name": "Pasien / Sistem"
+    },
+    {
+      "id": 2,
+      "queue_id": 1,
+      "status": "called",
+      "waktu_perubahan": "2026-12-19T10:45:26.110Z",
+      "diubah_oleh": 5,
+      "actor_name": "Rina Kartika"
+    },
+    {
+      "id": 3,
+      "queue_id": 1,
+      "status": "in_consultation",
+      "waktu_perubahan": "2026-12-19T10:48:26.110Z",
+      "diubah_oleh": 1,
+      "actor_name": "dr. Andi Pratama"
+    },
+    {
+      "id": 4,
+      "queue_id": 2,
+      "status": "waiting",
+      "waktu_perubahan": "2026-12-19T10:56:26.110Z",
+      "diubah_oleh": 0,
+      "actor_name": "Pasien / Sistem"
+    },
+    {
+      "id": 5,
+      "queue_id": 3,
+      "status": "waiting",
+      "waktu_perubahan": "2026-12-19T11:08:26.110Z",
+      "diubah_oleh": 0,
+      "actor_name": "Pasien / Sistem"
+    },
+    {
+      "id": 6,
+      "queue_id": 4,
+      "status": "waiting",
+      "waktu_perubahan": "2026-12-19T10:41:26.110Z",
+      "diubah_oleh": 5,
+      "actor_name": "Rina Kartika"
+    },
+    {
+      "id": 7,
+      "queue_id": 4,
+      "status": "called",
+      "waktu_perubahan": "2026-12-19T11:22:26.110Z",
+      "diubah_oleh": 5,
+      "actor_name": "Rina Kartika"
+    },
+    {
+      "id": 8,
+      "queue_id": 5,
+      "status": "waiting",
+      "waktu_perubahan": "2026-12-19T09:40:26.110Z",
+      "diubah_oleh": 0,
+      "actor_name": "Pasien / Sistem"
+    },
+    {
+      "id": 9,
+      "queue_id": 5,
+      "status": "completed",
+      "waktu_perubahan": "2026-12-19T10:22:26.110Z",
+      "diubah_oleh": 3,
+      "actor_name": "dr. Budi Santoso, Sp.A"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "patient_id": 1,
+      "pesan": "Mohon perbarui alamat domisili menjadi Jl. Kemang Timur No. 18, Jakarta Selatan.",
+      "status": "requested",
+      "handled_by": null,
+      "created_at": "2026-12-19T09:30:26.110Z",
+      "completed_at": null
+    }
+  ],
+  "encounters": [
+    {
+      "id": 1,
+      "encounter_number": "ENC-202612190900-A1F",
+      "patient_id": 1,
+      "queue_id": 1,
+      "department_id": 1,
+      "provider_id": 1,
+      "location_id": 1,
+      "jenis_encounter": "Rawat Jalan",
+      "encounter_date": "2026-12-19T10:50:26.110Z",
+      "onset_date": "2026-12-17",
+      "reason": "Batuk kering menetap dan demam ringan sejak 3 hari",
+      "sensitivity": "normal",
+      "status": "open",
+      "waktu_selesai": null,
+      "created_at": "2026-12-19T10:50:26.110Z"
+    },
+    {
+      "id": 2,
+      "encounter_number": "ENC-202612190815-P3B",
+      "patient_id": 3,
+      "queue_id": 5,
+      "department_id": 3,
+      "provider_id": 3,
+      "location_id": 3,
+      "jenis_encounter": "Rawat Jalan",
+      "encounter_date": "2026-12-19T09:58:26.110Z",
+      "onset_date": "2026-12-19",
+      "reason": "Kontrol rutin anak dan evaluasi pertumbuhan",
+      "sensitivity": "normal",
+      "status": "closed",
+      "waktu_selesai": "2026-12-19T10:22:26.110Z",
+      "created_at": "2026-12-19T09:58:26.110Z"
+    },
+    {
+      "id": 3,
+      "encounter_number": "ENC-202612041030-H7K",
+      "patient_id": 4,
+      "queue_id": null,
+      "department_id": 1,
+      "provider_id": 1,
+      "location_id": 1,
+      "jenis_encounter": "Rawat Jalan",
+      "encounter_date": "2026-12-04T10:30:00.000Z",
+      "onset_date": "2026-11-28",
+      "reason": "Kontrol hipertensi dan perpanjangan resep obat rutin",
+      "sensitivity": "normal",
+      "status": "closed",
+      "waktu_selesai": "2026-12-04T11:05:00.000Z",
+      "created_at": "2026-12-04T10:30:00.000Z"
+    },
+    {
+      "id": 4,
+      "encounter_number": "ENC-202612190710-IGD1",
+      "patient_id": 4,
+      "queue_id": null,
+      "department_id": 1,
+      "provider_id": 4,
+      "location_id": 4,
+      "jenis_encounter": "Emergency",
+      "encounter_date": "2026-12-19T08:30:26.110Z",
+      "onset_date": "2026-12-19",
+      "reason": "Sesak napas mendadak dan nyeri dada menjalar ke lengan kiri",
+      "sensitivity": "high",
+      "status": "open",
+      "waktu_selesai": null,
+      "created_at": "2026-12-19T08:30:26.110Z"
+    },
+    {
+      "id": 5,
+      "encounter_number": "ENC-202612190645-IGD2",
+      "patient_id": 2,
+      "queue_id": null,
+      "department_id": 1,
+      "provider_id": 4,
+      "location_id": 4,
+      "jenis_encounter": "Emergency",
+      "encounter_date": "2026-12-19T08:00:26.110Z",
+      "onset_date": "2026-12-19",
+      "reason": "Nyeri abdomen kanan bawah hebat disertai mual sejak semalam",
+      "sensitivity": "normal",
+      "status": "open",
+      "waktu_selesai": null,
+      "created_at": "2026-12-19T08:00:26.110Z"
+    },
+    {
+      "id": 6,
+      "encounter_number": "ENC-202612181400-RWP1",
+      "patient_id": 3,
+      "queue_id": null,
+      "department_id": 3,
+      "provider_id": 3,
+      "location_id": 5,
+      "jenis_encounter": "Rawat Inap",
+      "encounter_date": "2026-12-18T14:00:00.000Z",
+      "onset_date": "2026-12-18",
+      "reason": "Observasi demam dengue hari ke-3 dengan trombosit 92.000",
+      "sensitivity": "normal",
+      "status": "open",
+      "waktu_selesai": null,
+      "created_at": "2026-12-18T14:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "encounter_number": "ENC-202612181800-RWP2",
+      "patient_id": 1,
+      "queue_id": null,
+      "department_id": 1,
+      "provider_id": 1,
+      "location_id": 7,
+      "jenis_encounter": "Rawat Inap",
+      "encounter_date": "2026-12-18T18:00:00.000Z",
+      "onset_date": "2026-12-18",
+      "reason": "Asma bronkial eksaserbasi sedang dalam pemantauan oksigenasi",
+      "sensitivity": "normal",
+      "status": "open",
+      "waktu_selesai": null,
+      "created_at": "2026-12-18T18:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "encounter_number": "ENC-202612170900-OK1",
+      "patient_id": 5,
+      "queue_id": null,
+      "department_id": 1,
+      "provider_id": 6,
+      "location_id": 13,
+      "jenis_encounter": "Operasi",
+      "encounter_date": "2026-12-17T09:00:00.000Z",
+      "onset_date": "2026-12-17",
+      "reason": "Debridemen dan penjahitan luka robek lengan kiri",
+      "sensitivity": "normal",
+      "status": "closed",
+      "waktu_selesai": "2026-12-17T10:30:00.000Z",
+      "created_at": "2026-12-17T09:00:00.000Z"
+    }
+  ],
+  "vital_signs": [
+    {
+      "id": 1,
+      "encounter_id": 1,
+      "patient_id": 1,
+      "recorded_by": 4,
+      "recorded_at": "2026-12-19T10:54:26.110Z",
+      "bps": 122,
+      "bpd": 78,
+      "pulse": 86,
+      "respiration": 18,
+      "temperature": 37.9,
+      "temp_method": "Timpanik",
+      "oxygen_saturation": 98,
+      "gcs": 15,
+      "weight_kg": 72,
+      "height_cm": 174,
+      "bmi": 23.78,
+      "notes": "Tampak eritema ringan pada faring saat triase."
+    },
+    {
+      "id": 2,
+      "encounter_id": 2,
+      "patient_id": 3,
+      "recorded_by": 4,
+      "recorded_at": "2026-12-19T10:00:26.110Z",
+      "bps": 98,
+      "bpd": 62,
+      "pulse": 94,
+      "respiration": 22,
+      "temperature": 36.6,
+      "temp_method": "Aksila",
+      "oxygen_saturation": 99,
+      "gcs": 15,
+      "weight_kg": 22.5,
+      "height_cm": 121,
+      "bmi": 15.37,
+      "notes": "Laju pertumbuhan normal sesuai persentil ke-50."
+    },
+    {
+      "id": 3,
+      "encounter_id": 3,
+      "patient_id": 4,
+      "recorded_by": 4,
+      "recorded_at": "2026-12-04T10:35:00.000Z",
+      "bps": 148,
+      "bpd": 92,
+      "pulse": 78,
+      "respiration": 16,
+      "temperature": 36.7,
+      "temp_method": "Oral",
+      "oxygen_saturation": 97,
+      "gcs": 15,
+      "weight_kg": 81.5,
+      "height_cm": 169,
+      "bmi": 28.54,
+      "notes": "Pasien lupa meminum dosis obat antihipertensi pagi sebelum kontrol."
+    }
+  ],
+  "soap_notes": [
+    {
+      "id": 1,
+      "encounter_id": 1,
+      "provider_id": 1,
+      "subjective": "Laki-laki 36 tahun mengeluhkan batuk tidak berdahak dan demam ringan (hingga 38,1°C) selama 3 hari. Disertai lemas ringan dan nyeri tenggorokan.",
+      "objective": "Compos mentis. TD 122/78, Nadi 86, Suhu 37,9°C, SpO2 98% udara ruang. Orofaring hiperemis ringan tanpa eksudat.",
+      "assessment": "Infeksi saluran pernapasan atas akut (ISPA), kemungkinan besar etiologi virus.",
+      "plan": "Hidrasi cukup dan istirahat. Paracetamol bila demam. Cek darah lengkap untuk menyingkirkan leukositosis bakteri.",
+      "icd10_code": "J06.9",
+      "created_at": "2026-12-19T11:05:26.110Z"
+    },
+    {
+      "id": 2,
+      "encounter_id": 3,
+      "provider_id": 1,
+      "subjective": "Kontrol hipertensi esensial. Mengeluhkan pusing ringan di pagi hari sesekali.",
+      "objective": "TD 148/92, Nadi 78, IMT 28,54. Bunyi jantung S1/S2 reguler, tidak ada edema tungkai.",
+      "assessment": "Hipertensi esensial, belum terkontrol optimal.",
+      "plan": "Lanjutkan Amlodipine 5 mg 1x1, edukasi diet rendah garam. Kontrol ulang 2 minggu.",
+      "icd10_code": "I10",
+      "created_at": "2026-12-04T10:55:00.000Z"
+    }
+  ],
+  "patient_issues": [
+    {
+      "id": 1,
+      "patient_id": 1,
+      "encounter_id": 1,
+      "type": "allergy",
+      "title": "Amoxicillin / Penisilin",
+      "diagnosis_code": "Z88.0",
+      "begdate": "2018-04-12",
+      "enddate": null,
+      "severity": "severe",
+      "reaction": "Urtikaria menyeluruh dan pembengkakan wajah",
+      "comments": "Hindari seluruh golongan penisilin beta-laktam.",
+      "is_active": true,
+      "created_at": "2026-11-02T08:20:00.000Z"
+    },
+    {
+      "id": 2,
+      "patient_id": 1,
+      "encounter_id": null,
+      "type": "medical_problem",
+      "title": "Rinitis Alergi Musiman",
+      "diagnosis_code": "J30.2",
+      "begdate": "2022-07-01",
+      "enddate": null,
+      "severity": "mild",
+      "reaction": null,
+      "comments": "Kambuh saat musim kemarau; ditangani dengan cetirizine bila perlu.",
+      "is_active": true,
+      "created_at": "2026-11-02T08:22:00.000Z"
+    },
+    {
+      "id": 3,
+      "patient_id": 4,
+      "encounter_id": 3,
+      "type": "medical_problem",
+      "title": "Hipertensi Esensial",
+      "diagnosis_code": "I10",
+      "begdate": "2021-01-15",
+      "enddate": null,
+      "severity": "moderate",
+      "reaction": null,
+      "comments": "Saat ini mengonsumsi Amlodipine 5 mg sekali sehari.",
+      "is_active": true,
+      "created_at": "2026-12-04T10:40:00.000Z"
+    },
+    {
+      "id": 4,
+      "patient_id": 2,
+      "encounter_id": null,
+      "type": "allergy",
+      "title": "Ibuprofen (OAINS)",
+      "diagnosis_code": "Z88.6",
+      "begdate": "2020-09-03",
+      "enddate": null,
+      "severity": "moderate",
+      "reaction": "Nyeri ulu hati dan bronkospasme ringan",
+      "comments": "Gunakan paracetamol untuk analgesik tindakan.",
+      "is_active": true,
+      "created_at": "2026-11-14T09:30:00.000Z"
+    }
+  ],
+  "prescriptions": [
+    {
+      "id": 1,
+      "encounter_id": 1,
+      "patient_id": 1,
+      "provider_id": 1,
+      "drug_name": "Paracetamol",
+      "dosage": "500 mg",
+      "form": "Tablet",
+      "route": "Oral",
+      "frequency": "3 kali sehari bila demam",
+      "quantity": 12,
+      "refills": 0,
+      "instructions": "Diminum sesudah makan jika suhu tubuh melebihi 37,8°C.",
+      "start_date": "2026-12-19",
+      "created_at": "2026-12-19T11:10:26.110Z"
+    },
+    {
+      "id": 2,
+      "encounter_id": 1,
+      "patient_id": 1,
+      "provider_id": 1,
+      "drug_name": "Dextromethorphan HBr",
+      "dosage": "15 mg",
+      "form": "Sirup",
+      "route": "Oral",
+      "frequency": "3 kali sehari",
+      "quantity": 1,
+      "refills": 0,
+      "instructions": "5 ml setiap 8 jam untuk meredakan batuk kering.",
+      "start_date": "2026-12-19",
+      "created_at": "2026-12-19T11:11:26.110Z"
+    },
+    {
+      "id": 3,
+      "encounter_id": 3,
+      "patient_id": 4,
+      "provider_id": 1,
+      "drug_name": "Amlodipine",
+      "dosage": "5 mg",
+      "form": "Tablet",
+      "route": "Oral",
+      "frequency": "1 kali sehari",
+      "quantity": 30,
+      "refills": 2,
+      "instructions": "Diminum setiap pagi dengan air putih.",
+      "start_date": "2026-12-04",
+      "created_at": "2026-12-04T10:56:00.000Z"
+    }
+  ],
+  "medications": [
+    {
+      "id": 1,
+      "nama_obat": "Paracetamol",
+      "kekuatan_obat": "500 mg",
+      "bentuk_obat": "Tablet"
+    },
+    {
+      "id": 2,
+      "nama_obat": "Amlodipine",
+      "kekuatan_obat": "5 mg",
+      "bentuk_obat": "Tablet"
+    },
+    {
+      "id": 3,
+      "nama_obat": "Amoxicillin",
+      "kekuatan_obat": "500 mg",
+      "bentuk_obat": "Kapsul"
+    },
+    {
+      "id": 4,
+      "nama_obat": "Cetirizine",
+      "kekuatan_obat": "10 mg",
+      "bentuk_obat": "Tablet"
+    },
+    {
+      "id": 5,
+      "nama_obat": "Omeprazole",
+      "kekuatan_obat": "20 mg",
+      "bentuk_obat": "Kapsul"
+    },
+    {
+      "id": 6,
+      "nama_obat": "Dextromethorphan HBr",
+      "kekuatan_obat": "15 mg",
+      "bentuk_obat": "Sirup"
+    },
+    {
+      "id": 7,
+      "nama_obat": "Salbutamol",
+      "kekuatan_obat": "2.5 mg/2.5 mL",
+      "bentuk_obat": "Nebulizer"
+    }
+  ],
+  "medical_services": [
+    {
+      "id": 1,
+      "code": "CONS-01",
+      "name": "Konsultasi Dokter Umum",
+      "category": "consultation",
+      "description": "Pemeriksaan fisik dan konsultasi dokter umum rawat jalan.",
+      "price": 150000,
+      "is_active": true,
+      "created_at": "2026-10-01T08:00:00.000Z",
+      "updated_at": "2026-10-01T08:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "code": "CONS-DEN",
+      "name": "Konsultasi & Scaling Gigi",
+      "category": "consultation",
+      "description": "Pemeriksaan rongga mulut, odontogram, dan pembersihan karang gigi ultrasonik.",
+      "price": 275000,
+      "is_active": true,
+      "created_at": "2026-10-01T08:00:00.000Z",
+      "updated_at": "2026-10-01T08:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "code": "CONS-PED",
+      "name": "Konsultasi Dokter Spesialis Anak",
+      "category": "consultation",
+      "description": "Pemantauan tumbuh kembang anak dan pemeriksaan klinis pediatrik.",
+      "price": 185000,
+      "is_active": true,
+      "created_at": "2026-10-01T08:00:00.000Z",
+      "updated_at": "2026-10-01T08:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "code": "LAB-CBC",
+      "name": "Pemeriksaan Darah Lengkap",
+      "category": "laboratory",
+      "description": "Hemoglobin, hematokrit, leukosit, hitung jenis, dan trombosit.",
+      "price": 120000,
+      "is_active": true,
+      "created_at": "2026-10-01T08:00:00.000Z",
+      "updated_at": "2026-10-01T08:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "code": "LAB-HBA1C",
+      "name": "Pemeriksaan HbA1c",
+      "category": "laboratory",
+      "description": "Pemantauan rata-rata gula darah selama 3 bulan terakhir.",
+      "price": 165000,
+      "is_active": true,
+      "created_at": "2026-10-01T08:00:00.000Z",
+      "updated_at": "2026-10-01T08:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "code": "PROC-WOUND",
+      "name": "Perawatan & Ganti Balut Luka",
+      "category": "procedure",
+      "description": "Irigasi steril, debridemen ringan, dan pemasangan balutan luka.",
+      "price": 85000,
+      "is_active": true,
+      "created_at": "2026-10-01T08:00:00.000Z",
+      "updated_at": "2026-10-01T08:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "code": "RAD-CXR",
+      "name": "Rontgen Thorax (Posisi PA)",
+      "category": "radiology",
+      "description": "Radiografi toraks digital posisi posterior-anterior beserta pembacaan.",
+      "price": 210000,
+      "is_active": true,
+      "created_at": "2026-10-01T08:00:00.000Z",
+      "updated_at": "2026-10-01T08:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "code": "NURS-NEB",
+      "name": "Terapi Nebulisasi",
+      "category": "nursing",
+      "description": "Pemberian terapi inhalasi bronkodilator per sesi.",
+      "price": 65000,
+      "is_active": true,
+      "created_at": "2026-10-01T08:00:00.000Z",
+      "updated_at": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "encounter_services": [
+    {
+      "id": 1,
+      "encounter_id": 1,
+      "medical_service_id": 1,
+      "provider_id": 1,
+      "quantity": 1,
+      "unit_price": 150000,
+      "discount": 0,
+      "total_price": 150000,
+      "clinical_notes": "Kunjungan rawat jalan umum",
+      "billing_status": "unbilled",
+      "created_at": "2026-12-19T11:12:26.110Z"
+    },
+    {
+      "id": 2,
+      "encounter_id": 1,
+      "medical_service_id": 4,
+      "provider_id": 1,
+      "quantity": 1,
+      "unit_price": 120000,
+      "discount": 0,
+      "total_price": 120000,
+      "clinical_notes": "Evaluasi ISPA demam",
+      "billing_status": "unbilled",
+      "created_at": "2026-12-19T11:13:26.110Z"
+    },
+    {
+      "id": 3,
+      "encounter_id": 2,
+      "medical_service_id": 3,
+      "provider_id": 3,
+      "quantity": 1,
+      "unit_price": 185000,
+      "discount": 0,
+      "total_price": 185000,
+      "clinical_notes": "Kontrol rutin selesai",
+      "billing_status": "paid",
+      "created_at": "2026-12-19T10:18:26.110Z"
+    }
+  ],
+  "igd_triages": [
+    {
+      "id": 1,
+      "encounter_id": 4,
+      "patient_id": 4,
+      "waktu_triase": "2026-12-19T08:30:26.110Z",
+      "kategori": "merah",
+      "prioritas": "P1",
+      "keluhan_utama": "Sesak napas mendadak dan nyeri dada menjalar ke lengan kiri",
+      "tindakan_awal": "Pemasangan oksigen NRM 10 L/menit, EKG 12-lead, akses IV NaCl 0.9%",
+      "status_lanjut": "Ditangani IGD",
+      "kategori_saran": "merah",
+      "perlu_penilaian_manual": false,
+      "override": false,
+      "alasan_override": null,
+      "penentu_klinis": "Ns. Dewi Lestari",
+      "dicatat_oleh": 4,
+      "peringatan_kritis": true,
+      "vital": {
+        "tekanan_darah": "88/58",
+        "bps": 88,
+        "bpd": 58,
+        "nadi": 138,
+        "suhu": 36.5,
+        "spo2": 88,
+        "gcs": 14
+      }
+    },
+    {
+      "id": 2,
+      "encounter_id": 5,
+      "patient_id": 2,
+      "waktu_triase": "2026-12-19T08:00:26.110Z",
+      "kategori": "kuning",
+      "prioritas": "P2",
+      "keluhan_utama": "Nyeri abdomen kanan bawah hebat disertai mual sejak semalam",
+      "tindakan_awal": "Observasi abdomen, persiapan laboratorium darah rutin & USG",
+      "status_lanjut": "Ditangani IGD",
+      "kategori_saran": "kuning",
+      "perlu_penilaian_manual": false,
+      "override": false,
+      "alasan_override": null,
+      "penentu_klinis": "Ns. Dewi Lestari",
+      "dicatat_oleh": 4,
+      "peringatan_kritis": false,
+      "vital": {
+        "tekanan_darah": "125/82",
+        "bps": 125,
+        "bpd": 82,
+        "nadi": 114,
+        "suhu": 38,
+        "spo2": 96,
+        "gcs": 15
+      }
+    }
+  ],
+  "bed_statuses": [
+    {
+      "id_location": 5,
+      "status_bed": "Terisi",
+      "updated_at": "2026-12-18T14:00:00.000Z"
+    },
+    {
+      "id_location": 6,
+      "status_bed": "Kosong",
+      "updated_at": "2026-12-19T11:30:26.111Z"
+    },
+    {
+      "id_location": 7,
+      "status_bed": "Terisi",
+      "updated_at": "2026-12-18T18:00:00.000Z"
+    },
+    {
+      "id_location": 8,
+      "status_bed": "Kosong",
+      "updated_at": "2026-12-19T11:30:26.111Z"
+    },
+    {
+      "id_location": 9,
+      "status_bed": "Dibersihkan",
+      "updated_at": "2026-12-19T10:00:26.111Z"
+    },
+    {
+      "id_location": 10,
+      "status_bed": "Kosong",
+      "updated_at": "2026-12-19T11:30:26.111Z"
+    },
+    {
+      "id_location": 11,
+      "status_bed": "Kosong",
+      "updated_at": "2026-12-19T11:30:26.111Z"
+    },
+    {
+      "id_location": 12,
+      "status_bed": "Pemeliharaan",
+      "updated_at": "2026-12-19T06:30:26.111Z"
+    }
+  ],
+  "rawat_inaps": [
+    {
+      "id": 1,
+      "encounter_id": 6,
+      "patient_id": 3,
+      "location_id": 5,
+      "tanggal_masuk": "2026-12-18T14:00:00.000Z",
+      "tanggal_keluar": null,
+      "diagnosis_masuk": "Demam Berdarah Dengue Derajat I (A91)",
+      "status_rawat_inap": "Dirawat"
+    },
+    {
+      "id": 2,
+      "encounter_id": 7,
+      "patient_id": 1,
+      "location_id": 7,
+      "tanggal_masuk": "2026-12-18T18:00:00.000Z",
+      "tanggal_keluar": null,
+      "diagnosis_masuk": "Asma Bronkial Eksaserbasi Sedang (J45.9)",
+      "status_rawat_inap": "Rencana Pulang"
+    },
+    {
+      "id": 3,
+      "encounter_id": 8,
+      "patient_id": 5,
+      "location_id": 9,
+      "tanggal_masuk": "2026-12-17T08:00:00.000Z",
+      "tanggal_keluar": "2026-12-18T10:00:00.000Z",
+      "diagnosis_masuk": "Vulnus Laceratum Regio Antebrachii Sinistra",
+      "status_rawat_inap": "Selesai / Pulang"
+    }
+  ],
+  "cppt_entries": [
+    {
+      "id": 1,
+      "inpatient_id": 1,
+      "encounter_id": 6,
+      "practitioner_id": 3,
+      "waktu_catat": "2026-12-19T08:30:26.111Z",
+      "penulis": "dr. Budi Santoso, Sp.A",
+      "subjektif": "Demam mulai turun, nafsu makan membaik, tidak ada mimisan atau gusi berdarah.",
+      "objektif": "KU sedang, Nadi 98x/m kuat, Suhu 37.1°C, Trombosit pagi 114.000/µL, Hematokrit 39%.",
+      "asesmen": "DBD Hari ke-4 dalam fase perbaikan klinis dan hematologis.",
+      "perencanaan": "Lanjutkan cairan rumatan RL 15 tpm mikro, cek darah rutin ulang besok pagi.",
+      "instruksi": "Pantau tanda vital per 4 jam dan asupan minum oral."
+    },
+    {
+      "id": 2,
+      "inpatient_id": 2,
+      "encounter_id": 7,
+      "practitioner_id": 1,
+      "waktu_catat": "2026-12-19T09:40:26.111Z",
+      "penulis": "dr. Andi Pratama",
+      "subjektif": "Sesak napas sudah jauh berkurang, tidur nyenyak semalam tanpa mengi.",
+      "objektif": "SpO2 98% udara bebas, RR 18x/m, auskultasi vesikuler kanan-kiri tanpa wheezing.",
+      "asesmen": "Asma bronkial teratasi, layak dipersiapkan pulang.",
+      "perencanaan": "Edukasi inhaler pengontrol dan kontrol poli 5 hari lagi.",
+      "instruksi": "Siapkan resume medis pulang dan resep obat rawat jalan."
+    }
+  ],
+  "ruang_operasis": [
+    {
+      "id": 1,
+      "encounter_id": 4,
+      "patient_id": 2,
+      "location_id": 13,
+      "dokter_bedah_id": 6,
+      "dokter_anestesi_id": 1,
+      "waktu_mulai": "2026-12-19T14:00:00",
+      "waktu_selesai": "2026-12-19T16:00:00",
+      "jenis_operasi": "Apendektomi Laparoskopi",
+      "status_operasi": "Terjadwal",
+      "catatan": null,
+      "surgical_safety_verified": false,
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "id": 2,
+      "encounter_id": 8,
+      "patient_id": 5,
+      "location_id": 14,
+      "dokter_bedah_id": 6,
+      "dokter_anestesi_id": 1,
+      "waktu_mulai": "2026-12-19T10:00:00",
+      "waktu_selesai": "2026-12-19T12:00:00",
+      "jenis_operasi": "Eksisi Lipoma Punggung",
+      "status_operasi": "Berlangsung",
+      "catatan": null,
+      "surgical_safety_verified": true,
+      "verified_by": 6,
+      "verified_at": "2026-12-19T10:30:26.111Z"
+    },
+    {
+      "id": 3,
+      "encounter_id": 8,
+      "patient_id": 5,
+      "location_id": 13,
+      "dokter_bedah_id": 6,
+      "dokter_anestesi_id": null,
+      "waktu_mulai": "2026-12-17T09:00:00",
+      "waktu_selesai": "2026-12-17T10:30:00",
+      "jenis_operasi": "Debridemen & Penjahitan Luka Antebrachii",
+      "status_operasi": "Selesai",
+      "catatan": "LAPORAN OPERASI: Debridemen steril dan penjahitan primer 8 jahitan tanpa komplikasi.",
+      "surgical_safety_verified": true,
+      "verified_by": 6,
+      "verified_at": "2026-12-17T08:50:00.000Z"
+    }
+  ],
+  "audit_logs": [
+    {
+      "id": 4,
+      "id_users_pegawai": 1,
+      "nama_pengguna": "dr. Andi Pratama",
+      "id_pasien": 5,
+      "id_encounter": null,
+      "nama_tabel": "pendaftaran",
+      "id_record": "3",
+      "jenis_aktivitas": "validasi_pendaftaran",
+      "data_sebelum": {
+        "status_pendaftaran": "menunggu"
+      },
+      "data_sesudah": {
+        "status_pendaftaran": "terdaftar"
+      },
+      "waktu_aktivitas": "2026-12-19T11:31:53.529Z",
+      "keterangan": "Identitas dan kunjungan dicek petugas."
+    },
+    {
+      "id": 1,
+      "id_users_pegawai": 5,
+      "nama_pengguna": "Rina Kartika",
+      "id_pasien": 1,
+      "id_encounter": null,
+      "nama_tabel": "pendaftaran",
+      "id_record": "1",
+      "jenis_aktivitas": "validasi_pendaftaran",
+      "data_sebelum": {
+        "status_pendaftaran": "menunggu"
+      },
+      "data_sesudah": {
+        "status_pendaftaran": "terdaftar"
+      },
+      "waktu_aktivitas": "2026-12-19T10:42:26.111Z",
+      "keterangan": "Identitas, kunjungan, dan kepesertaan BPJS dicek petugas."
+    },
+    {
+      "id": 2,
+      "id_users_pegawai": 4,
+      "nama_pengguna": "Ns. Dewi Lestari",
+      "id_pasien": 4,
+      "id_encounter": 4,
+      "nama_tabel": "layanan_igd_triase",
+      "id_record": "1",
+      "jenis_aktivitas": "CREATE",
+      "data_sebelum": null,
+      "data_sesudah": {
+        "final": "merah",
+        "saran": "merah",
+        "override": false
+      },
+      "waktu_aktivitas": "2026-12-19T08:30:26.111Z",
+      "keterangan": "Triase IGD dicatat oleh Ns. Dewi Lestari"
+    },
+    {
+      "id": 3,
+      "id_users_pegawai": 6,
+      "nama_pengguna": "dr. Hendra Kusuma, Sp.B",
+      "id_pasien": 5,
+      "id_encounter": 8,
+      "nama_tabel": "lm_surgical_checklist",
+      "id_record": "2",
+      "jenis_aktivitas": "VALIDATE",
+      "data_sebelum": {
+        "verified": false
+      },
+      "data_sesudah": {
+        "verified": true
+      },
+      "waktu_aktivitas": "2026-12-19T10:30:26.111Z",
+      "keterangan": "Surgical Safety Checklist diverifikasi sebelum insisi"
+    }
+  ],
+  "counters": {
+    "departments": 3,
+    "locations": 14,
+    "users": 6,
+    "patients": 5,
+    "schedules": 12,
+    "slots": 191,
+    "pendaftarans": 5,
+    "queues": 5,
+    "riwayat_antrians": 9,
+    "tasks": 1,
+    "encounters": 8,
+    "vital_signs": 3,
+    "soap_notes": 2,
+    "patient_issues": 4,
+    "prescriptions": 3,
+    "medications": 7,
+    "medical_services": 8,
+    "encounter_services": 3,
+    "igd_triages": 2,
+    "rawat_inaps": 3,
+    "cppt_entries": 2,
+    "ruang_operasis": 3,
+    "audit_logs": 4
+  }
+}

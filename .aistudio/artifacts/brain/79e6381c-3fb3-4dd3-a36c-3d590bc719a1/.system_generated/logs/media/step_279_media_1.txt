@@ -1,0 +1,195 @@
+test2/
+└── salina-main
+    ├── app
+    │   ├── Console
+    │   │   └── Commands
+    │   │       ├── BuatPegawai.php
+    │   │       ├── CekDb.php
+    │   │       └── GenerateJadwal.php
+    │   ├── Exceptions
+    │   │   └── BisnisException.php
+    │   ├── Http
+    │   │   ├── Controllers
+    │   │   │   ├── Controller.php
+    │   │   │   ├── Pasien
+    │   │   │   │   ├── AuthController.php
+    │   │   │   │   └── PortalController.php
+    │   │   │   ├── Pegawai
+    │   │   │   │   └── AuthController.php
+    │   │   │   ├── Publik
+    │   │   │   │   ├── LayananController.php
+    │   │   │   │   └── PendaftaranController.php
+    │   │   │   └── Resepsionis
+    │   │   │       ├── AntrianController.php
+    │   │   │       ├── DashboardController.php
+    │   │   │       ├── JadwalController.php
+    │   │   │       ├── PasienController.php
+    │   │   │       └── ValidasiController.php
+    │   │   ├── Middleware
+    │   │   │   ├── CekIzin.php
+    │   │   │   ├── ForceJson.php
+    │   │   │   ├── PastikanPasien.php
+    │   │   │   └── PastikanPegawai.php
+    │   │   ├── Requests
+    │   │   │   └── DaftarRequest.php
+    │   │   └── Resources
+    │   │       ├── AntrianResource.php
+    │   │       └── PendaftaranResource.php
+    │   ├── Models
+    │   │   ├── Antrian.php
+    │   │   ├── Appointment.php
+    │   │   ├── AuditLogMedis.php
+    │   │   ├── Coverage.php
+    │   │   ├── CustomAccessPermission.php
+    │   │   ├── Encounter.php
+    │   │   ├── HealthcareService.php
+    │   │   ├── Location.php
+    │   │   ├── Organization.php
+    │   │   ├── Patient.php
+    │   │   ├── Pendaftaran.php
+    │   │   ├── Practitioner.php
+    │   │   ├── PractitionerRole.php
+    │   │   ├── RiwayatAntrian.php
+    │   │   ├── Schedule.php
+    │   │   ├── Slot.php
+    │   │   ├── Task.php
+    │   │   ├── UserPegawai.php
+    │   │   └── User.php
+    │   ├── Providers
+    │   │   └── AppServiceProvider.php
+    │   ├── Services
+    │   │   ├── AntrianService.php
+    │   │   ├── NomorService.php
+    │   │   ├── PasienService.php
+    │   │   └── PendaftaranService.php
+    │   └── Support
+    │       ├── StatusAntrian.php
+    │       └── StatusPendaftaran.php
+    ├── artisan
+    ├── bootstrap
+    │   ├── app.php
+    │   ├── cache
+    │   └── providers.php
+    ├── composer.json
+    ├── composer.lock
+    ├── config
+    │   ├── app.php
+    │   ├── auth.php
+    │   ├── cache.php
+    │   ├── cors.php
+    │   ├── database.php
+    │   ├── filesystems.php
+    │   ├── logging.php
+    │   ├── mail.php
+    │   ├── queue.php
+    │   ├── salina.php
+    │   ├── sanctum.php
+    │   ├── services.php
+    │   └── session.php
+    ├── database
+    │   ├── factories
+    │   │   └── UserFactory.php
+    │   ├── migrations
+    │   │   ├── 0001_01_01_000000_create_users_table.php
+    │   │   ├── 0001_01_01_000001_create_cache_table.php
+    │   │   ├── 0001_01_01_000002_create_jobs_table.php
+    │   │   ├── 2026_12_06_031813_create_personal_access_tokens_table.php
+    │   │   └── 2026_12_14_000001_buat_struktur_klinik.php
+    │   └── seeders
+    │       └── DatabaseSeeder.php
+    ├── docker
+    │   └── start.sh
+    ├── Dockerfile
+    ├── jalankan-lokal.bat
+    ├── lang
+    │   └── id
+    │       └── validation.php
+    ├── phpunit.xml
+    ├── public
+    │   ├── components
+    │   │   ├── badgeStatus.html
+    │   │   ├── footer.html
+    │   │   ├── headerHalaman.html
+    │   │   ├── ikon.html
+    │   │   ├── indikatorLangkah.html
+    │   │   ├── kartuAntrian.html
+    │   │   ├── kartuStat.html
+    │   │   └── topbar.html
+    │   ├── favicon.ico
+    │   ├── index.php
+    │   ├── js
+    │   │   ├── api.js
+    │   │   ├── config.js
+    │   │   ├── layout.js
+    │   │   ├── pasien
+    │   │   │   ├── dashboard.js
+    │   │   │   ├── detail.js
+    │   │   │   ├── profile.js
+    │   │   │   └── riwayat.js
+    │   │   ├── pendaftaran
+    │   │   │   ├── berhasil.js
+    │   │   │   ├── datapasien.js
+    │   │   │   ├── jadwalDokter.js
+    │   │   │   ├── konfirmasi.js
+    │   │   │   ├── pilihPoli.js
+    │   │   │   └── state.js
+    │   │   ├── resepsionis
+    │   │   │   ├── dataPasien.js
+    │   │   │   ├── jadwalDokter.js
+    │   │   │   ├── operational.js
+    │   │   │   ├── umum.js
+    │   │   │   └── validasi.js
+    │   │   └── vendor
+    │   │       └── qrcode.js
+    │   ├── layouts
+    │   │   ├── pasien.html
+    │   │   ├── publik.html
+    │   │   └── reseptionis.html
+    │   ├── pasien
+    │   │   ├── dashboard.html
+    │   │   ├── detail.html
+    │   │   ├── kunjungan.html
+    │   │   ├── masuk.html
+    │   │   └── profile.html
+    │   ├── pendaftaran
+    │   │   ├── berhasil.html
+    │   │   ├── isiData.html
+    │   │   ├── konfirmasi.html
+    │   │   ├── pilihJadwalDokter.html
+    │   │   └── pilihPoli.html
+    │   ├── resepsionis
+    │   │   ├── dashboard.html
+    │   │   ├── dataPasien.html
+    │   │   ├── jadwalDokter.html
+    │   │   ├── login.html
+    │   │   └── validasi.html
+    │   ├── robots.txt
+    │   └── tailwindConfig.js
+    ├── railway.json
+    ├── README.md
+    ├── routes
+    │   ├── api.php
+    │   ├── console.php
+    │   └── web.php
+    ├── storage
+    │   ├── app
+    │   │   ├── private
+    │   │   └── public
+    │   ├── framework
+    │   │   ├── cache
+    │   │   │   └── data
+    │   │   ├── sessions
+    │   │   ├── testing
+    │   │   └── views
+    │   └── logs
+    └── tests
+        ├── Feature
+        │   ├── PendaftaranTest.php
+        │   ├── PortalPasienTest.php
+        │   ├── ResepsionisTest.php
+        │   └── SalinaTestCase.php
+        ├── Support
+        │   └── DataUji.php
+        └── TestCase.php
+
+55 directories, 138 files

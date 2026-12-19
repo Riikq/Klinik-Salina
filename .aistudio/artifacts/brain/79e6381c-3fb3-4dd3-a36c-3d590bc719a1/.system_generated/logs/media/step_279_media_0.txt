@@ -1,0 +1,183 @@
+test3/
+└── Kel7_Verval-main
+    ├── backend
+    │   ├── AGENTS.md
+    │   ├── app
+    │   │   ├── Console
+    │   │   │   └── Commands
+    │   │   │       ├── SalinaBuatAkun.php
+    │   │   │       ├── SalinaCekDb.php
+    │   │   │       └── SalinaDemoLokasi.php
+    │   │   ├── Http
+    │   │   │   ├── Controllers
+    │   │   │   │   ├── Api
+    │   │   │   │   │   ├── AuthController.php
+    │   │   │   │   │   ├── DashboardController.php
+    │   │   │   │   │   ├── HakAksesController.php
+    │   │   │   │   │   ├── IgdTriageController.php
+    │   │   │   │   │   ├── KamarBedController.php
+    │   │   │   │   │   ├── PelayananMedisController.php
+    │   │   │   │   │   ├── RawatInapController.php
+    │   │   │   │   │   ├── RawatJalanController.php
+    │   │   │   │   │   ├── ReferensiController.php
+    │   │   │   │   │   └── RuangOperasiController.php
+    │   │   │   │   └── Controller.php
+    │   │   │   └── Middleware
+    │   │   │       └── CekAkses.php
+    │   │   ├── Models
+    │   │   │   └── Pegawai.php
+    │   │   ├── Providers
+    │   │   │   └── AppServiceProvider.php
+    │   │   ├── Support
+    │   │   │   ├── Audit.php
+    │   │   │   ├── Bed.php
+    │   │   │   ├── Enum.php
+    │   │   │   ├── Integrasi.php
+    │   │   │   ├── Jadwal.php
+    │   │   │   ├── Triase.php
+    │   │   │   └── Vital.php
+    │   │   └── Traits
+    │   │       └── ApiResponse.php
+    │   ├── artisan
+    │   ├── bootstrap
+    │   │   ├── app.php
+    │   │   ├── cache
+    │   │   └── providers.php
+    │   ├── CLAUDE.md
+    │   ├── composer.json
+    │   ├── composer.lock
+    │   ├── composer.php82.json
+    │   ├── composer.php82.lock
+    │   ├── config
+    │   │   ├── app.php
+    │   │   ├── auth.php
+    │   │   ├── cache.php
+    │   │   ├── cors.php
+    │   │   ├── database.php
+    │   │   ├── filesystems.php
+    │   │   ├── logging.php
+    │   │   ├── mail.php
+    │   │   ├── queue.php
+    │   │   ├── salina.php
+    │   │   ├── sanctum.php
+    │   │   ├── services.php
+    │   │   └── session.php
+    │   ├── database
+    │   │   ├── migrations
+    │   │   │   └── 2026_12_20_000000_create_lm_tables.php
+    │   │   └── seeders
+    │   │       └── DatabaseSeeder.php
+    │   ├── package.json
+    │   ├── phpunit.xml
+    │   ├── public
+    │   │   ├── favicon.ico
+    │   │   ├── index.php
+    │   │   ├── konsol
+    │   │   │   └── index.html
+    │   │   └── robots.txt
+    │   ├── README.md
+    │   ├── resources
+    │   │   ├── css
+    │   │   │   └── app.css
+    │   │   ├── js
+    │   │   │   └── app.js
+    │   │   └── views
+    │   │       └── welcome.blade.php
+    │   ├── routes
+    │   │   ├── api.php
+    │   │   ├── console.php
+    │   │   └── web.php
+    │   ├── storage
+    │   │   ├── app
+    │   │   │   ├── private
+    │   │   │   └── public
+    │   │   ├── framework
+    │   │   │   ├── cache
+    │   │   │   │   ├── data
+    │   │   │   │   └── locks
+    │   │   │   ├── sessions
+    │   │   │   ├── testing
+    │   │   │   └── views
+    │   │   └── logs
+    │   ├── tests
+    │   │   ├── Feature
+    │   │   │   ├── ApiAksesTest.php
+    │   │   │   └── ExampleTest.php
+    │   │   ├── TestCase.php
+    │   │   └── Unit
+    │   │       ├── AturanStatusTest.php
+    │   │       └── TriaseTest.php
+    │   └── vite.config.js
+    ├── docs
+    │   ├── api-contract.md
+    │   └── REVISI.md
+    └── frontend
+        ├── assets
+        │   ├── avatars
+        │   │   └── mobile-reference.png
+        │   ├── icons
+        │   │   ├── kesehatan-ibu-anak-mobile.png
+        │   │   ├── mobile-back.png
+        │   │   ├── nav-aktivitas-medis.png
+        │   │   ├── nav-dashboard.png
+        │   │   ├── nav-igd.png
+        │   │   ├── nav-rawat-inap.png
+        │   │   ├── nav-rawat-jalan.png
+        │   │   ├── nav-ruang-operasi.png
+        │   │   ├── poli-gigi-mobile.png
+        │   │   ├── poli-umum-mobile.png
+        │   │   ├── service-aktivitas-medis.png
+        │   │   ├── service-igd.png
+        │   │   ├── service-rawat-inap.png
+        │   │   ├── service-rawat-jalan.png
+        │   │   ├── service-ruang-operasi.png
+        │   │   └── success.png
+        │   ├── illustrations
+        │   │   └── hero-full-reference.png
+        │   └── logo
+        │       ├── salina-footer.png
+        │       ├── salina-mark.png
+        │       └── salina-navbar.png
+        ├── css
+        │   ├── responsive.css
+        │   └── style.css
+        ├── data
+        │   └── clinic.json
+        ├── docs
+        │   ├── architecture.md
+        │   ├── asset-audit.md
+        │   ├── backend-integration.md
+        │   ├── design-audit.md
+        │   └── test-report.md
+        ├── index.html
+        ├── js
+        │   ├── api.js
+        │   ├── app.js
+        │   └── service.js
+        ├── pages
+        │   ├── aktivitas-medis
+        │   │   ├── index.html
+        │   │   └── selesai.html
+        │   ├── dashboard.html
+        │   ├── igd
+        │   │   ├── index.html
+        │   │   └── selesai.html
+        │   ├── rawat-inap
+        │   │   ├── index.html
+        │   │   └── selesai.html
+        │   ├── rawat-jalan
+        │   │   ├── index.html
+        │   │   └── selesai.html
+        │   └── ruang-operasi
+        │       ├── index.html
+        │       └── selesai.html
+        ├── README.md
+        └── tests
+            ├── accessibility.cjs
+            ├── advanced.cjs
+            ├── functional.cjs
+            └── visual
+                ├── capture.cjs
+                └── compare.py
+
+61 directories, 120 files

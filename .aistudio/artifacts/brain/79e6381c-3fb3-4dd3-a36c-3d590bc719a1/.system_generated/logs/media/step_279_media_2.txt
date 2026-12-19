@@ -1,0 +1,83 @@
+test1/
+├── data
+│   └── clinic-db.json
+├── index.html
+├── laravel
+│   ├── app
+│   │   ├── Http
+│   │   │   └── Controllers
+│   │   │       ├── Api
+│   │   │       │   ├── ClinicAiController.php
+│   │   │       │   ├── EncounterController.php
+│   │   │       │   ├── EncounterServiceController.php
+│   │   │       │   ├── MedicalRecordController.php
+│   │   │       │   ├── MedicalServiceController.php
+│   │   │       │   ├── MetaController.php
+│   │   │       │   ├── PatientController.php
+│   │   │       │   └── QueueController.php
+│   │   │       └── Controller.php
+│   │   └── Models
+│   │       ├── Department.php
+│   │       ├── Encounter.php
+│   │       ├── EncounterService.php
+│   │       ├── MedicalService.php
+│   │       ├── PatientIssue.php
+│   │       ├── Patient.php
+│   │       ├── Prescription.php
+│   │       ├── Queue.php
+│   │       ├── SoapNote.php
+│   │       ├── User.php
+│   │       └── VitalSign.php
+│   ├── bootstrap
+│   │   └── app.php
+│   ├── composer.json
+│   ├── config
+│   │   └── services.php
+│   ├── database
+│   │   ├── migrations
+│   │   │   ├── 2026_01_01_000001_create_departments_table.php
+│   │   │   ├── 2026_01_01_000002_add_clinic_fields_to_users_table.php
+│   │   │   ├── 2026_01_01_000003_create_patients_table.php
+│   │   │   ├── 2026_01_01_000004_create_queues_table.php
+│   │   │   ├── 2026_01_01_000005_create_encounters_table.php
+│   │   │   ├── 2026_01_01_000006_create_clinical_records_tables.php
+│   │   │   └── 2026_01_01_000007_create_medical_services_tables.php
+│   │   └── seeders
+│   │       ├── ClinicSeeder.php
+│   │       └── DatabaseSeeder.php
+│   ├── README.md
+│   └── routes
+│       ├── api.php
+│       └── web.php
+├── metadata.json
+├── package.json
+├── README.md
+├── server
+│   ├── db.ts
+│   └── gemini.ts
+├── server.ts
+├── src
+│   ├── App.tsx
+│   ├── components
+│   │   ├── ApiExplorerView.tsx
+│   │   ├── EncounterView.tsx
+│   │   ├── GeminiPanel.tsx
+│   │   ├── Modal.tsx
+│   │   ├── PatientChartView.tsx
+│   │   ├── PatientsView.tsx
+│   │   ├── QueueView.tsx
+│   │   ├── ServicesView.tsx
+│   │   └── Sidebar.tsx
+│   ├── index.css
+│   ├── lib
+│   │   ├── api.ts
+│   │   ├── clinicMath.test.ts
+│   │   ├── clinicMath.ts
+│   │   └── laravelBlueprint.ts
+│   ├── main.tsx
+│   └── types
+│       └── clinic.ts
+├── tsconfig.json
+└── vite.config.ts
+
+19 directories, 62 files
