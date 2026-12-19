@@ -1,0 +1,12 @@
+<!-- Judul halaman + tanggal operasional. Pakai:
+     <div data-komponen="headerHalaman" data-judul="Data pasien" data-deskripsi="..."></div> -->
+<div class="flex items-start justify-between gap-6">
+  <div>
+    <h1 class="text-judulBesar font-bold tracking-tight text-ink">{{judul}}</h1>
+    <p class="text-isi text-muted mt-2">{{deskripsi}}</p>
+  </div>
+  <div class="shrink-0 pt-4">
+    <p data-tanggal-hari-ini class="text-isi font-semibold text-ink"></p>
+    <p data-diperbarui class="text-kecil text-muted mt-1.5"></p>
+  </div>
+</div>

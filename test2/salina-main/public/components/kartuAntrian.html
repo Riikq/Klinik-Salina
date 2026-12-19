@@ -1,0 +1,18 @@
+<!-- Blok nomor antrian (nomor besar + kode pendaftaran + status validasi).
+     Pakai: <div data-komponen="kartuAntrian" data-nomor="A-018" data-poli="Poli umum"
+                 data-kode="SLN-221026-018" data-checkin="08.42 WIB"></div> -->
+<div class="flex flex-wrap items-center gap-6 pb-5 border-b border-line/50">
+  <div>
+    <p class="text-kecil text-muted mb-1">Nomor antrian</p>
+    <p class="text-nomor font-bold text-ink tracking-tight">{{nomor}}</p>
+    <p class="text-kecil text-muted mt-1">Khusus {{poli}}</p>
+  </div>
+  <div class="space-y-1.5">
+    <p class="text-kecil text-muted">Kode pendaftaran</p>
+    <p class="text-isi font-semibold text-ink">{{kode}}</p>
+    <div class="flex items-center gap-2">
+      <span class="px-2 py-0.5 text-kecil font-medium rounded border {{kelasChip}}">{{chip}}</span>
+      <span class="text-kecil text-muted">{{keteranganCheckin}}</span>
+    </div>
+  </div>
+</div>

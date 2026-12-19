@@ -1,0 +1,48 @@
+<!-- Layout Pasien: sidebar tetap di kiri; topbar + konten + footer di kanan.
+     Dimuat oleh js/layout.js. Isi halaman masuk ke [data-slot="konten"]. -->
+<style>
+  /* Scrollbar rapi (sebelumnya css/style.css) */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #F9FAF8; }
+  ::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #9CA3AF; }
+</style>
+
+<aside class="fixed inset-y-0 left-0 w-sidebar bg-white border-r border-line flex flex-col justify-between p-5 overflow-y-auto">
+  <div>
+    <!-- Logo Klinik -->
+    <div class="flex items-center gap-3 mb-8">
+      <div class="w-9 h-9 rounded-lg border border-line flex items-center justify-center font-bold text-sage-700">S</div>
+      <div>
+        <h1 class="font-bold text-lg leading-tight text-ink">salina</h1>
+        <p class="text-[10px] tracking-wider text-muted uppercase">Klinik &amp; Kesehatan</p>
+      </div>
+    </div>
+
+    <!-- Menu Navigasi -->
+    <p class="text-kecil font-semibold text-muted uppercase tracking-wider mb-3">Ruang Pasien</p>
+    <nav class="space-y-1.5">
+      <a data-nav="dashboard" href="dashboard.html" class="flex items-center px-3 py-2.5 rounded-lg text-muted hover:bg-sage-100 font-medium text-isi transition"><span>Dashboard</span></a>
+      <a data-nav="kunjungan" href="kunjungan.html" class="flex items-center px-3 py-2.5 rounded-lg text-muted hover:bg-sage-100 font-medium text-isi transition"><span>Riwayat kunjungan</span></a>
+      <a data-nav="profile" href="profile.html" class="flex items-center px-3 py-2.5 rounded-lg text-muted hover:bg-sage-100 font-medium text-isi transition"><span>Profil pasien</span></a>
+    </nav>
+
+    <!-- Kotak Bantuan -->
+    <div class="mt-8 pt-6 border-t border-line/50">
+      <p class="text-kecil font-semibold text-ink mb-1">Butuh bantuan?</p>
+      <p class="text-kecil text-muted mb-2">Hubungi petugas Klinik Salina.</p>
+      <p class="text-kecil font-semibold text-ink">022 730 1122</p>
+    </div>
+  </div>
+
+  <p class="text-kecil text-muted leading-relaxed">Klinik Salina · Pendaftaran &amp; antrian</p>
+</aside>
+
+<div class="pl-sidebar min-h-screen flex flex-col">
+  <div data-komponen="topbar" data-inisial="{{inisial}}" data-nama="{{nama}}" data-peran="{{peran}}"></div>
+
+  <main class="p-8 max-w-halaman w-full mx-auto space-y-6">
+    <div data-slot="konten" class="space-y-6"></div>
+    <div data-komponen="footer" data-catatan="Terhubung ke database Klinik Salina"></div>
+  </main>
+</div>

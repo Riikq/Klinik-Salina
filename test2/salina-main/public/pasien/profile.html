@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Pasien - Salina Klinik &amp; Kesehatan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../tailwindConfig.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-sage-50 text-ink font-sans">
+
+  <!-- Layout (sidebar, topbar, footer) dipasang otomatis oleh js/layout.js dari layouts/pasien.html -->
+  <div data-layout="pasien" data-aktif="profile" data-breadcrumb='[["Pasien"],["Profil pasien"]]' class="invisible">
+
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+        <h2 class="text-judul font-bold text-ink">Profil pasien</h2>
+        <p class="text-isi text-muted">Identitas, rekam medis, dan informasi kepesertaan Anda.</p>
+      </div>
+      <div class="sm:text-right text-kecil">
+        <p data-tanggal-hari-ini class="font-semibold text-ink"></p>
+        <p data-diperbarui class="text-muted"></p>
+      </div>
+    </div>
+
+    <div class="bg-sage-100 border border-sage-200 rounded-kartu p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div id="hdrInisial" class="w-12 h-12 rounded-full bg-white text-sage-700 font-bold text-seksi flex items-center justify-center border border-sage-200"></div>
+        <div>
+          <h3 id="hdrNama" class="text-seksi font-bold text-ink"></h3>
+          <p id="hdrRm" class="text-kecil text-muted"></p>
+        </div>
+      </div>
+      <button id="btnAjukan" class="px-4 py-2 bg-white hover:bg-sage-50 border border-line rounded-lg text-kecil font-medium text-ink transition self-start sm:self-auto">
+        Ajukan perubahan
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+
+      <div class="lg:col-span-2 bg-white border border-line rounded-kartu p-6">
+        <h3 class="text-seksi font-semibold text-ink mb-5">Identitas &amp; kontak</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-5 gap-x-6 pb-5 border-b border-line/50 text-isi">
+          <div><p class="text-kecil text-muted mb-0.5">Nama lengkap</p><p id="pNama" class="font-semibold text-ink"></p></div>
+          <div><p class="text-kecil text-muted mb-0.5">NIK</p><p id="pNik" class="font-semibold text-ink"></p></div>
+          <div><p class="text-kecil text-muted mb-0.5">Tanggal lahir</p><p id="pLahir" class="font-semibold text-ink"></p></div>
+          <div><p class="text-kecil text-muted mb-0.5">Jenis kelamin</p><p id="pJk" class="font-semibold text-ink"></p></div>
+          <div><p class="text-kecil text-muted mb-0.5">Nomor WhatsApp</p><p id="pWa" class="font-semibold text-ink"></p></div>
+          <div><p class="text-kecil text-muted mb-0.5">Email</p><p id="pEmail" class="font-semibold text-ink break-all"></p></div>
+          <div class="sm:col-span-2"><p class="text-kecil text-muted mb-0.5">Alamat domisili</p><p id="pAlamat" class="font-semibold text-ink"></p></div>
+        </div>
+        <p class="text-kecil text-muted pt-4">
+          Perubahan identitas perlu diverifikasi petugas untuk menjaga kesesuaian rekam medis.
+        </p>
+      </div>
+
+      <div class="space-y-5">
+        <div class="bg-white border border-line rounded-kartu p-6">
+          <h3 class="text-seksi font-semibold text-ink mb-5">Informasi BPJS</h3>
+          <div class="space-y-4 pb-5 border-b border-line/50 text-isi">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-ink">BPJS Kesehatan</span>
+              <span id="bChip" class="px-2 py-0.5 text-kecil font-medium rounded border"></span>
+            </div>
+            <div><p class="text-kecil text-muted mb-0.5">Nomor peserta</p><p id="bNomor" class="font-semibold text-ink"></p></div>
+            <div><p class="text-kecil text-muted mb-0.5">Nama peserta</p><p id="bNama" class="font-semibold text-ink"></p></div>
+            <div><p class="text-kecil text-muted mb-0.5">Fasilitas kesehatan tingkat 1</p><p class="font-semibold text-ink">Klinik Salina</p></div>
+          </div>
+          <p class="text-kecil text-muted pt-4 leading-relaxed">Kepesertaan diperiksa petugas pada setiap kunjungan.</p>
+        </div>
+
+        <div class="px-1">
+          <p class="text-kecil font-semibold text-ink flex items-center gap-1.5"><span>ⓘ</span> Data pribadi Anda</p>
+          <p class="text-kecil text-muted mt-1 leading-relaxed">
+            NIK dan nomor BPJS disamarkan. Hubungi petugas jika data identitas atau kepesertaan tidak sesuai.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MODAL POP-UP -->
+    <div id="modalPerubahan" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
+      <div class="bg-white rounded-kartu max-w-md w-full p-6 space-y-4 shadow-lg">
+        <div class="flex items-center justify-between">
+          <h4 class="text-seksi font-bold text-ink">Ajukan Perubahan Data</h4>
+          <button data-tutup-modal class="text-muted hover:text-ink text-lg">&times;</button>
+        </div>
+        <p class="text-kecil text-muted leading-relaxed">
+          Silakan tuliskan data yang ingin diperbarui (misalnya nomor WhatsApp, alamat, atau nomor BPJS). Petugas kami akan memverifikasi permintaan Anda.
+        </p>
+        <textarea id="pesanPerubahan" rows="3" placeholder="Contoh: Ubah nomor WhatsApp menjadi 0812..." class="w-full border border-line rounded-lg p-3 text-kecil focus:outline-none focus:border-sage-700"></textarea>
+        <div class="flex justify-end gap-2 pt-2">
+          <button data-tutup-modal class="px-4 py-2 text-kecil font-medium text-muted hover:bg-sage-100 rounded-lg">Batal</button>
+          <button id="btnKirim" class="px-4 py-2 text-kecil font-medium bg-sage-700 hover:bg-sage-800 text-white rounded-lg">Kirim pengajuan</button>
+        </div>
+      </div>
+    </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/pasien/profile.js"></script>
+</body>
+</html>

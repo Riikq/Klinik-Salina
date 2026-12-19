@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk Ruang Pasien - Salina Klinik &amp; Kesehatan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../tailwindConfig.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-sage-50 text-ink font-sans min-h-screen flex items-center justify-center p-4">
+  <main class="w-full max-w-sm">
+    <div class="text-center mb-6">
+      <p class="text-3xl font-bold tracking-tight text-sage-700">salina</p>
+      <p class="text-[10px] tracking-[0.2em] text-muted uppercase mt-1">Klinik &amp; Kesehatan</p>
+    </div>
+    <form id="formMasuk" class="bg-white border border-line rounded-kartu p-6 space-y-4" novalidate>
+      <div>
+        <h1 class="text-seksi font-semibold text-ink">Masuk Ruang Pasien</h1>
+        <p class="text-kecil text-muted mt-1">Lihat antrian, riwayat kunjungan, dan profil Anda.</p>
+      </div>
+      <div id="pesanError" role="alert" class="hidden p-3 rounded-lg bg-status-batal-bg text-status-batal-text text-kecil"></div>
+      <div>
+        <label for="identitas" class="block text-kecil font-medium text-ink mb-1.5">No. rekam medis atau kode pendaftaran</label>
+        <input id="identitas" type="text" placeholder="RM-004218 atau SLN-121226-001" required class="w-full px-3.5 py-2.5 border border-muted/40 rounded-lg text-isi focus:outline-none focus:border-sage-700">
+      </div>
+      <div>
+        <label for="lahir" class="block text-kecil font-medium text-ink mb-1.5">Tanggal lahir</label>
+        <input id="lahir" type="date" required class="w-full px-3.5 py-2.5 border border-muted/40 rounded-lg text-isi focus:outline-none focus:border-sage-700">
+      </div>
+      <button id="btnMasuk" type="submit" class="w-full py-2.5 bg-sage-700 hover:bg-sage-800 text-white rounded-lg text-isi font-semibold transition">Masuk</button>
+      <p class="text-kecil text-muted text-center">Belum punya pendaftaran? <a href="../pendaftaran/pilihPoli.html" class="text-sage-700 underline">Daftar kunjungan</a></p>
+    </form>
+  </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const next = Sesi.nextAman(params.get('next'), 'dashboard.html');
+      if (Sesi.token('pasien')) { location.replace(next); return; }
+      if (params.get('kode')) document.getElementById('identitas').value = params.get('kode');
+      const err = document.getElementById('pesanError'), btn = document.getElementById('btnMasuk');
+      document.getElementById('formMasuk').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        err.classList.add('hidden');
+        const identitas = document.getElementById('identitas').value.trim(), lahir = document.getElementById('lahir').value;
+        if (!identitas || !lahir) { err.textContent = 'Isi nomor RM / kode pendaftaran dan tanggal lahir.'; err.classList.remove('hidden'); return; }
+        btn.disabled = true; btn.textContent = 'Memeriksa…';
+        try {
+          const r = await Api.post('/pasien/login', { identitas: identitas, tanggal_lahir: lahir }, { diam: true });
+          Sesi.simpan('pasien', r.token, r.pasien);
+          location.replace(next);
+        } catch (ex) {
+          err.textContent = ex.message; err.classList.remove('hidden');
+          btn.disabled = false; btn.textContent = 'Masuk';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

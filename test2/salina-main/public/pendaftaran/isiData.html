@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Pasien - Salina Klinik &amp; Kesehatan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../tailwindConfig.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-white text-ink font-sans antialiased">
+
+  <!-- Navbar dipasang otomatis oleh js/layout.js dari layouts/publik.html -->
+  <div data-layout="publik" data-judul="Data Pasien" data-kembali="pilihJadwalDokter.html" class="invisible">
+
+    <div class="max-w-5xl mx-auto px-6 py-8">
+      <h1 class="text-judul font-bold text-ink">Data Pasien</h1>
+      <div data-komponen="indikatorLangkah" data-langkah="3"></div>
+
+      <div id="pesanError" class="hidden mb-4 p-3 rounded-lg bg-status-batal-bg text-status-batal-text text-isi"></div>
+
+      <form id="formPasien" class="mt-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+
+          <!-- Pasien baru: form identitas lengkap (salah satu blok dibuang oleh datapasien.js) -->
+          <div id="blokPasienBaru" class="md:col-span-8 border border-line rounded-kartu p-6 bg-white space-y-5">
+            <div>
+              <h2 class="font-semibold text-seksi text-ink">Identitas pasien</h2>
+              <p class="text-kecil text-muted mt-0.5">
+                <span data-jenis-pasien>Pasien baru</span> · Kolom bertanda <span class="text-status-batal-text">*</span> wajib diisi.
+              </p>
+            </div>
+
+            <div>
+              <label class="block text-kecil font-medium text-ink mb-1.5">Nama lengkap <span class="text-status-batal-text">*</span></label>
+              <input type="text" id="namaLengkap" name="nama_lengkap" required placeholder="Masukkan nama lengkap sesuai KTP" class="w-full px-3.5 py-2.5 border border-muted/40 rounded-lg text-isi focus:outline-none focus:border-sage-700">
+              <p class="text-kecil text-muted mt-1">Tulis nama sesuai identitas.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-kecil font-medium text-ink mb-1.5">Tanggal lahir <span class="text-status-batal-text">*</span></label>
+                <input type="date" id="tanggalLahir" name="tanggal_lahir" required class="w-full px-3.5 py-2.5 border border-muted/40 rounded-lg text-isi focus:outline-none focus:border-sage-700">
+                <p id="teksUsia" class="text-kecil text-muted mt-1 hidden"></p>
+              </div>
+              <div>
+                <label class="block text-kecil font-medium text-ink mb-1.5">Jenis kelamin <span class="text-status-batal-text">*</span></label>
+                <select id="jenisKelamin" name="jenis_kelamin" required class="w-full px-3.5 py-2.5 border border-muted/40 rounded-lg text-isi focus:outline-none focus:border-sage-700 bg-white">
+                  <option value="" disabled selected>Pilih jenis kelamin</option>
+                  <option value="Perempuan">Perempuan</option>
+                  <option value="Laki-laki">Laki-laki</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-kecil font-medium text-ink mb-1.5">Nomor WhatsApp <span class="text-status-batal-text">*</span></label>
+                <div class="relative">
+                  <input type="text" id="whatsapp" name="whatsapp" required maxlength="20" placeholder="Contoh: 081234567890"
+                         class="w-full px-3.5 py-2.5 border border-muted/40 rounded-lg text-isi focus:outline-none focus:border-sage-700 border-muted/40">
+                  <span id="centangWa" class="hidden absolute right-3 top-2.5 text-sage-700 text-isi">✓</span>
+                </div>
+                <p id="teksWa" class="text-kecil mt-1 text-muted">Masukkan nomor WhatsApp aktif.</p>
+              </div>
+              <div>
+                <label class="block text-kecil font-medium text-ink mb-1.5">Email (opsional)</label>
+                <input type="email" id="email" name="email" placeholder="nama@email.com" class="w-full px-3.5 py-2.5 border border-muted/40 rounded-lg text-isi focus:outline-none focus:border-sage-700">
+                <p class="text-kecil text-muted mt-1">Untuk bukti pendaftaran.</p>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-kecil font-medium text-ink mb-1.5">Alamat domisili <span class="text-status-batal-text">*</span></label>
+              <input type="text" id="alamat" name="alamat" required placeholder="Masukkan alamat lengkap" class="w-full px-3.5 py-2.5 border border-muted/40 rounded-lg text-isi focus:outline-none focus:border-sage-700">
+              <p class="text-kecil text-muted mt-1">Lengkapi nama jalan, nomor rumah, dan kota.</p>
+            </div>
+          </div>
+
+          <!-- Pasien lama: verifikasi No. RM + tanggal lahir lewat POST /api/pendaftaran/verifikasi-pasien -->
+          <div id="blokPasienLama" class="md:col-span-8 border border-line rounded-kartu p-6 bg-white space-y-5">
+            <div>
+              <h2 class="font-semibold text-seksi text-ink">Verifikasi data pasien lama</h2>
+              <p class="text-kecil text-muted mt-0.5">
+                <span data-jenis-pasien>Pasien Lama</span> · Masukkan No. Rekam Medis dan tanggal lahir yang terdaftar.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input type="text" id="keywordRm" placeholder="No. Rekam Medis, contoh: RM-004218" autocomplete="off"
+                     class="flex-1 px-3.5 py-2.5 border border-muted/40 rounded-lg text-isi focus:outline-none focus:border-sage-700">
+              <input type="date" id="tanggalLahirLama" aria-label="Tanggal lahir"
+                     class="px-3.5 py-2.5 border border-muted/40 rounded-lg text-isi focus:outline-none focus:border-sage-700">
+              <button type="button" id="btnCari" class="px-5 py-2.5 bg-sage-700 text-white rounded-lg text-isi font-medium hover:opacity-95 shrink-0">Cari Data</button>
+            </div>
+
+            <div id="statusAwal" class="p-4 rounded-kartu bg-sage-50 border border-dashed border-line text-kecil text-muted">
+              Belum ada data pasien yang ditampilkan. Masukkan No. Rekam Medis dan tanggal lahir lalu klik <strong class="text-ink">Cari Data</strong>.
+            </div>
+            <div id="statusKosong" class="hidden p-4 rounded-kartu bg-status-batal-bg border border-status-batal-border text-kecil text-status-batal-text">
+              Silakan masukkan No. Rekam Medis dan tanggal lahir terlebih dahulu.
+            </div>
+            <div id="statusTidakDitemukan" class="hidden p-4 rounded-kartu bg-status-batal-bg border border-status-batal-border text-kecil text-status-batal-text">
+              Data pasien tidak ditemukan atau belum tersedia di sistem. Anda belum dapat melanjutkan ke tahap berikutnya.
+            </div>
+            <div id="statusDitemukan" class="hidden p-4 rounded-kartu bg-sage-100 border border-sage-200 text-isi">
+              <p class="text-kecil text-sage-700 font-medium mb-2">Data pasien ditemukan</p>
+              <p id="lamaNama" class="font-semibold text-ink"></p>
+              <p id="lamaRm" class="text-kecil text-muted mt-0.5"></p>
+              <div class="grid grid-cols-2 gap-3 mt-3 text-kecil">
+                <div><p class="text-muted">Tanggal lahir</p><p id="lamaLahir" class="font-medium text-ink"></p></div>
+                <div><p class="text-muted">Jenis kelamin</p><p id="lamaJk" class="font-medium text-ink"></p></div>
+                <div><p class="text-muted">Nomor WhatsApp</p><p id="lamaWa" class="font-medium text-ink"></p></div>
+                <div><p class="text-muted">BPJS</p><p id="lamaBpjs" class="font-medium text-ink"></p></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kotak peringatan samping -->
+          <div class="md:col-span-4 border border-line rounded-kartu p-5 bg-white">
+            <div class="flex items-start gap-3">
+              <span class="text-isi font-bold text-ink mt-0.5">!</span>
+              <div>
+                <h3 class="font-semibold text-kecil text-ink">Periksa sebelum melanjutkan</h3>
+                <p id="catatanPeriksa" class="text-kecil text-muted mt-1 leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mt-6">
+          <div class="md:col-span-8 border border-line rounded-kartu p-6 bg-white">
+            <label for="keluhan" class="block text-kecil font-medium text-ink mb-1.5">Keluhan utama (opsional)</label>
+            <textarea id="keluhan" rows="2" maxlength="500" placeholder="Contoh: Demam ringan dan sakit tenggorokan sejak dua hari" class="w-full px-3.5 py-2.5 border border-muted/40 rounded-lg text-isi focus:outline-none focus:border-sage-700"></textarea>
+            <p class="text-kecil text-muted mt-1">Disampaikan kepada petugas saat pendaftaran. Bukan diagnosis medis.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 mt-8">
+          <a href="pilihJadwalDokter.html" class="px-7 py-2.5 border border-muted/40 rounded-lg text-isi font-medium text-ink hover:bg-sage-50">Kembali</a>
+          <button type="submit" id="btnLanjut" class="px-8 py-2.5 rounded-lg text-isi font-medium transition">Lanjut</button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/pendaftaran/state.js"></script>
+  <script src="../js/pendaftaran/datapasien.js"></script>
+</body>
+</html>

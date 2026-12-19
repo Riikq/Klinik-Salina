@@ -1,0 +1,71 @@
+<!-- Layout Resepsionis: sidebar tetap di kiri; topbar + konten + footer di kanan.
+     Dimuat oleh js/layout.js. Isi halaman masuk ke [data-slot="konten"]. -->
+<style>
+  /* Scrollbar rapi */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #F9FAF8; }
+  ::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #9CA3AF; }
+
+  /* Select dengan panah sendiri (dipakai filter di halaman resepsionis) */
+  .pilih-kustom {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.25rem;
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+</style>
+
+<aside class="fixed inset-y-0 left-0 w-sidebar bg-white border-r border-line flex flex-col justify-between p-5 overflow-y-auto">
+  <div>
+    <!-- Logo Klinik -->
+    <div class="flex items-center gap-3 mb-8">
+      <span class="text-sage-700"><span data-komponen="ikon" data-nama="klinik" data-ukuran="w-8 h-8"></span></span>
+      <div>
+        <h1 class="font-bold text-xl leading-tight tracking-tight text-ink">salina</h1>
+        <p class="text-[9px] tracking-[0.2em] text-muted uppercase">Klinik &amp; Kesehatan</p>
+      </div>
+    </div>
+
+    <!-- Menu Navigasi -->
+    <p class="text-[10px] font-medium text-muted uppercase tracking-wider mb-3">Ruang Resepsionis</p>
+    <nav class="space-y-2">
+      <a data-nav="dashboard" href="dashboard.html" class="flex items-center px-3 py-2.5 rounded-lg text-muted hover:bg-sage-100 font-medium text-isi transition">
+        <span class="flex items-center gap-3"><span data-komponen="ikon" data-nama="dashboard" data-ukuran="w-5 h-5"></span><span>Dashboard</span></span>
+      </a>
+      <a data-nav="validasi" href="validasi.html" class="flex items-center px-3 py-2.5 rounded-lg text-muted hover:bg-sage-100 font-medium text-isi transition">
+        <span class="flex items-center gap-3"><span data-komponen="ikon" data-nama="scan" data-ukuran="w-5 h-5"></span><span>Validasi &amp; check-in</span></span>
+      </a>
+      <a data-nav="dataPasien" href="dataPasien.html" class="flex items-center px-3 py-2.5 rounded-lg text-muted hover:bg-sage-100 font-medium text-isi transition">
+        <span class="flex items-center gap-3"><span data-komponen="ikon" data-nama="pasien" data-ukuran="w-5 h-5"></span><span>Data pasien</span></span>
+      </a>
+      <a data-nav="jadwalDokter" href="jadwalDokter.html" class="flex items-center px-3 py-2.5 rounded-lg text-muted hover:bg-sage-100 font-medium text-isi transition">
+        <span class="flex items-center gap-3"><span data-komponen="ikon" data-nama="kalender" data-ukuran="w-5 h-5"></span><span>Jadwal dokter</span></span>
+      </a>
+    </nav>
+
+    <!-- Kotak Bantuan -->
+    <div class="mt-10 px-3">
+      <span class="text-sage-700"><span data-komponen="ikon" data-nama="headset" data-ukuran="w-5 h-5"></span></span>
+      <p class="text-kecil font-semibold text-ink mt-3 mb-2">Butuh bantuan?</p>
+      <p class="text-kecil text-muted mb-3 leading-relaxed">Hubungi petugas Klinik Salina.</p>
+      <p class="text-kecil font-semibold text-sage-700">022 730 1122</p>
+    </div>
+
+    <div class="mt-6 pt-5 border-t border-line/50">
+      <p class="text-kecil text-muted leading-relaxed">Klinik Salina · Pendaftaran &amp; antrian</p>
+    </div>
+  </div>
+</aside>
+
+<div class="pl-sidebar min-h-screen flex flex-col">
+  <div data-komponen="topbar" data-inisial="{{inisial}}" data-nama="{{nama}}" data-peran="{{peran}}"></div>
+
+  <main class="p-8 max-w-halaman w-full mx-auto space-y-6">
+    <div data-slot="konten" class="space-y-6"></div>
+    <div data-komponen="footer" data-catatan="Terhubung ke database Klinik Salina"></div>
+  </main>
+</div>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Kunjungan - Salina Klinik &amp; Kesehatan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../tailwindConfig.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-sage-50 text-ink font-sans">
+
+  <!-- Layout (sidebar, topbar, footer) dipasang otomatis oleh js/layout.js dari layouts/pasien.html -->
+  <div data-layout="pasien" data-aktif="kunjungan" data-breadcrumb='[["Pasien"],["Riwayat kunjungan","kunjungan.html"],["Detail kunjungan"]]' class="invisible">
+
+    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+      <div>
+        <h2 class="text-judul font-bold text-ink">Detail kunjungan</h2>
+        <p id="subJudul" class="text-isi text-muted mb-3">Informasi dan perjalanan kunjungan.</p>
+        <a href="kunjungan.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-line rounded-lg text-kecil font-medium text-ink hover:bg-sage-50 transition">
+          ← Kembali ke riwayat kunjungan
+        </a>
+      </div>
+      <div class="sm:text-right text-kecil">
+        <p data-tanggal-hari-ini class="font-semibold text-ink"></p>
+        <p data-diperbarui class="text-muted"></p>
+      </div>
+    </div>
+
+    <div id="pesanError" class="hidden p-3 rounded-lg bg-status-batal-bg text-status-batal-text text-isi"></div>
+
+    <div id="isiDetail" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+
+      <div class="lg:col-span-2 space-y-6">
+        <div class="bg-white border border-line rounded-kartu p-6">
+          <div class="flex items-center justify-between mb-5">
+            <h3 id="detJudul" class="text-seksi font-semibold text-ink"></h3>
+            <span id="detBadge"></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-5 gap-x-6 pb-5 border-b border-line/50 text-isi">
+            <div><p class="text-kecil text-muted mb-0.5">Nomor antrian</p><p id="detNomor" class="font-bold text-ink text-seksi"></p></div>
+            <div><p class="text-kecil text-muted mb-0.5">Kode pendaftaran</p><p id="detKode" class="font-semibold text-ink"></p></div>
+            <div><p class="text-kecil text-muted mb-0.5">Dokter penanggung jawab</p><p id="detDokter" class="font-semibold text-ink"></p></div>
+            <div><p class="text-kecil text-muted mb-0.5">Lokasi</p><p id="detLokasi" class="font-semibold text-ink"></p></div>
+            <div><p class="text-kecil text-muted mb-0.5">Tanggal kunjungan</p><p id="detTanggal" class="font-semibold text-ink"></p></div>
+            <div><p class="text-kecil text-muted mb-0.5">Jam kunjungan</p><p id="detJam" class="font-semibold text-ink"></p></div>
+          </div>
+
+          <div class="pt-5 space-y-3 text-isi">
+            <div><p class="text-kecil text-muted mb-0.5">Pasien</p><p id="detPasien" class="font-semibold text-ink"></p></div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-kecil text-muted">Validasi pendaftaran</span>
+              <span id="detValidasi" class="px-2.5 py-0.5 text-kecil font-medium rounded border"></span>
+            </div>
+            <p id="detCatatan" class="text-kecil text-muted pt-1"></p>
+          </div>
+        </div>
+
+        <div id="blokKeluhan" class="hidden bg-white border border-line rounded-kartu p-6">
+          <h3 class="text-seksi font-semibold text-ink mb-3">Keluhan utama</h3>
+          <p id="detKeluhan" class="text-isi text-ink leading-relaxed pb-4 border-b border-line/50"></p>
+          <p class="text-kecil text-muted pt-3">Disampaikan pasien saat pendaftaran. Bukan diagnosis medis.</p>
+        </div>
+
+        <div id="blokCatatanAktif" class="hidden px-1">
+          <p id="catJudul" class="text-kecil font-semibold text-ink flex items-center gap-1.5"></p>
+          <p id="catIsi" class="text-kecil text-muted mt-1"></p>
+        </div>
+
+        <div id="blokBatal" class="hidden px-1">
+          <button type="button" id="btnBatal" class="px-4 py-2 border border-status-batal-border text-status-batal-text bg-white hover:bg-status-batal-bg rounded-lg text-kecil font-medium transition">Batalkan pendaftaran</button>
+          <p class="text-kecil text-muted mt-2">Hanya dapat dibatalkan selama status antrian masih Menunggu.</p>
+        </div>
+      </div>
+
+      <!-- PERJALANAN KUNJUNGAN -->
+      <div class="bg-white border border-line rounded-kartu p-6">
+        <h3 class="text-seksi font-semibold text-ink mb-5">Perjalanan kunjungan</h3>
+        <div id="perjalanan" class="relative border-l-2 border-line ml-2 space-y-6"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/pasien/detail.js"></script>
+</body>
+</html>

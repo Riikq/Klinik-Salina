@@ -1,0 +1,8 @@
+<!-- Kartu ringkasan angka. Pakai:
+     <div data-komponen="kartuStat" data-kunci="menunggu" data-judul="Menunggu" data-angka="8" data-rincian="5 umum · 2 gigi"></div>
+     JS bisa mengubah angkanya lewat [data-stat="menunggu"] [data-angka] -->
+<div data-stat="{{kunci}}" class="bg-white border border-line rounded-kartu p-5">
+  <p class="text-kecil text-muted">{{judul}}</p>
+  <p data-angka class="text-nomor font-bold tracking-tight text-ink mt-2">{{angka}}</p>
+  <p data-rincian class="text-kecil text-muted mt-2">{{rincian}}</p>
+</div>

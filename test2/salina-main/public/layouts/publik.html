@@ -1,0 +1,26 @@
+<!-- Layout Publik (alur pendaftaran): navbar atas + konten. Dimuat oleh js/layout.js.
+     Diisi dari atribut di halaman: data-judul, data-kembali (opsional). -->
+<header class="border-b border-line bg-white">
+  <div class="max-w-halaman mx-auto px-6 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-6">
+      <a href="pilihPoli.html" class="flex flex-col leading-none">
+        <span class="text-xl font-bold tracking-tight text-sage-700">salina</span>
+        <span class="text-[9px] tracking-widest text-muted uppercase mt-0.5">Klinik &amp; Kesehatan</span>
+      </a>
+
+      <a data-jika="kembali" href="{{kembali}}" class="flex items-center gap-2 text-isi font-medium text-ink hover:text-sage-700">
+        <span>←</span>
+        <span>{{judul}}</span>
+      </a>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <a href="../pasien/masuk.html" class="text-isi font-medium text-sage-700 hover:underline">Ruang pasien</a>
+      <!-- Inisial pasien; diubah lewat perbaruiAvatar() di js/pendaftaran/state.js -->
+      <div id="avatarInisial" class="w-8 h-8 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center text-kecil font-semibold">U</div>
+    </div>
+
+  </div>
+</header>
+
+<main data-slot="konten"></main>
