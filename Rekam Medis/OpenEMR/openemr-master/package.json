@@ -42,6 +42,7 @@
     "bb >= 10"
   ],
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@types/jest": "29.5.14",
     "autoprefixer": "10.6.2",
     "css-loader": "6.11.0",
@@ -122,5 +123,10 @@
   "allowScripts": {
     "core-js@3.41.0": true,
     "@parcel/watcher@2.5.1": true
-  }
+  },
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "type": "commonjs"
 }
