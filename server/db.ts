@@ -62,8 +62,12 @@ export interface ClinicDatabase {
   counters: Record<string, number>;
 }
 
-const DB_DIR = path.resolve(process.cwd(), 'data');
-const DB_FILE = path.join(DB_DIR, 'clinic-db.json');
+// Tests and local instances can use an isolated JSON file without touching the
+// checked-in demo database. The default keeps the existing app behavior.
+const DB_FILE = path.resolve(
+  process.env.SALINA_DB_FILE ?? path.join(process.cwd(), 'data', 'clinic-db.json'),
+);
+const DB_DIR = path.dirname(DB_FILE);
 
 export function getTodayIsoDate(): string {
   const d = new Date();
